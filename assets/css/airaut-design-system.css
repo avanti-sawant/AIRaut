@@ -1,0 +1,105 @@
+/* AIraut V7 — shared, calm and spacious portal design system.
+   Loaded after each page's existing CSS. Presentation only: no PHP logic changes. */
+:root {
+  --airaut-paper: #f8f6ef;
+  --airaut-surface: #fffefa;
+  --airaut-surface-soft: #f1f5f1;
+  --airaut-ink: #183342;
+  --airaut-muted: #63727a;
+  --airaut-teal: #08776f;
+  --airaut-teal-dark: #075b56;
+  --airaut-mint: #dcefe5;
+  --airaut-blue: #e7f0f8;
+  --airaut-yellow: #f7e6ad;
+  --airaut-coral: #f5c7b9;
+  --airaut-line: rgba(24, 51, 66, .11);
+  --airaut-shadow: 0 12px 34px rgba(30, 57, 58, .065);
+  --airaut-radius: 20px;
+}
+html { scroll-behavior: smooth; }
+body {
+  color: var(--airaut-ink) !important;
+  background: var(--airaut-paper) !important;
+  font-family: "DM Sans", "Aptos", "Segoe UI", Arial, sans-serif !important;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+body :where(h1,h2,h3,h4) { color: var(--airaut-ink); letter-spacing: -.025em; }
+body :where(h1) { font-size: clamp(2rem, 3.2vw, 3.15rem); line-height: 1.12; font-weight: 650; }
+body :where(h2) { font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1.2; font-weight: 650; }
+body :where(h3) { font-size: 1.12rem; line-height: 1.3; font-weight: 650; }
+body :where(p) { color: var(--airaut-muted); line-height: 1.7; }
+body :where(a) { transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+body :where(button,input,select,textarea) { font: inherit; }
+body :where(input,select,textarea) { border: 1px solid var(--airaut-line) !important; border-radius: 12px !important; background: #fff !important; color: var(--airaut-ink) !important; padding: 11px 13px !important; }
+body :where(input,select,textarea):focus { outline: 3px solid rgba(8,119,111,.13) !important; border-color: var(--airaut-teal) !important; }
+
+/* Shared portal headers */
+body :where(.platform-header,.site-header,.modules-top,.page-header,header.site-header) {
+  background: rgba(255,254,250,.94) !important;
+  border-bottom: 1px solid var(--airaut-line) !important;
+  box-shadow: 0 4px 18px rgba(24,51,66,.035) !important;
+  backdrop-filter: blur(14px);
+}
+body :where(.platform-header,.site-header) { min-height: 76px; }
+body :where(.platform-header a,.site-header a,.modules-top a) { text-decoration: none; }
+body :where(.brand img,.platform-brand img,.logo,.modules-top img) { max-height: 48px; width: auto; object-fit: contain; }
+body :where(.header-nav,.primary-nav,.modules-links) { gap: 10px !important; }
+body :where(.header-nav a,.primary-nav a,.modules-links a,.back-link) { border-radius: 999px; padding: 9px 13px; color: var(--airaut-ink); font-weight: 600; }
+body :where(.header-nav a:hover,.primary-nav a:hover,.modules-links a:hover,.back-link:hover) { background: var(--airaut-mint); color: var(--airaut-teal-dark); }
+
+/* Spacious content widths and section rhythm */
+body :where(main,.page-shell,.page,.modules-wrap,.progress-section) { max-width: 1380px; margin-left: auto; margin-right: auto; }
+body :where(main,.page-shell,.progress-section) { padding-left: clamp(18px, 4vw, 54px); padding-right: clamp(18px, 4vw, 54px); }
+body :where(.dashboard-section,.admin-section,.activity-section,.feedback-section,.journey-panel,.closing-section) { margin-top: 28px !important; }
+body :where(.dashboard-hero,.faculty-page-hero,.admin-page-hero,.modules-hero) { padding: clamp(26px, 4vw, 48px) !important; border-radius: 26px !important; background: linear-gradient(135deg, #fffefa 0%, #f0f6f1 100%) !important; border: 1px solid rgba(8,119,111,.09) !important; box-shadow: var(--airaut-shadow); }
+body :where(.dashboard-intro,.dashboard-lead,.dashboard-intro p,.hero-description) { max-width: 720px; }
+body :where(.dashboard-section-heading,.admin-section-heading) { margin-bottom: 18px !important; }
+body :where(.dashboard-section-heading p,.admin-section-note) { max-width: 680px; }
+
+/* Cards, metrics and panels */
+body :where(.card,.card-v6,.dashboard-action,.activity-card,.detail-card,.detail-panel,.cohort-detail-panel,.admin-management-card,.admin-monitor-card,.admin-form-panel,.journey-panel,.stat-card,.metric-card,.cohort-stat,.admin-stat,.admin-stat-strip > *, .insight-grid > *, .cohort-stats > *) {
+  background: var(--airaut-surface) !important;
+  border: 1px solid var(--airaut-line) !important;
+  border-radius: var(--airaut-radius) !important;
+  box-shadow: var(--airaut-shadow) !important;
+}
+body :where(.card,.card-v6,.dashboard-action,.activity-card,.detail-card,.detail-panel,.cohort-detail-panel,.admin-management-card,.admin-monitor-card,.admin-form-panel) { padding: 22px !important; }
+body :where(.dashboard-action:hover,.activity-card:hover,.admin-management-card:hover) { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30,57,58,.10) !important; border-color: rgba(8,119,111,.25) !important; }
+body :where(.stat-value,.admin-card-number,.cohort-stat strong,.metric-value) { color: var(--airaut-teal-dark) !important; font-weight: 750; letter-spacing: -.04em; }
+body :where(.eyebrow,.dashboard-eyebrow,.admin-eyebrow,.role-label,.role) { color: var(--airaut-teal) !important; letter-spacing: .12em; font-size: .7rem; font-weight: 750; }
+
+/* Buttons and actions */
+body :where(button,.button,.btn,.primary-button,.action-button,.dashboard-link,.admin-card-link) {
+  border-radius: 999px !important;
+  font-weight: 650 !important;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+body :where(.button-primary,.primary-button,.btn-primary,.admin-card-link) { background: var(--airaut-teal) !important; color: #fff !important; border-color: var(--airaut-teal) !important; }
+body :where(.button-primary:hover,.primary-button:hover,.btn-primary:hover,.admin-card-link:hover) { background: var(--airaut-teal-dark) !important; transform: translateY(-1px); }
+body :where(.status,.badge,.admin-status,.admin-status-badge,.journey-status) { border-radius: 999px !important; font-weight: 650; }
+
+/* Tables: reduce density and improve scanning */
+body :where(table,.admin-table,.admin-programmes-table,.admin-students-table,.admin-monitor-table,.cohort-detail-table) { width: 100%; border-collapse: separate !important; border-spacing: 0; background: var(--airaut-surface); border: 1px solid var(--airaut-line); border-radius: 16px; overflow: hidden; }
+body :where(th) { background: #f0f5f1 !important; color: #49616a !important; font-size: .72rem !important; text-transform: uppercase; letter-spacing: .07em; font-weight: 750 !important; }
+body :where(td,th) { padding: 14px 16px !important; border-bottom: 1px solid rgba(24,51,66,.075) !important; text-align: left; }
+body :where(tbody tr:last-child td) { border-bottom: 0 !important; }
+body :where(tbody tr:hover) { background: #fbfcf8 !important; }
+body :where(.admin-table-wrap,.admin-table-section,.table-wrap) { border-radius: 16px; overflow-x: auto; }
+
+/* Empty states and helper copy */
+body :where(.empty-state,.admin-empty-state) { padding: 34px !important; border-radius: 18px !important; background: #f3f7f3 !important; border: 1px dashed rgba(8,119,111,.25) !important; text-align: center; }
+body :where(.muted,.helper-text,.card-meta,.section-note) { color: var(--airaut-muted) !important; }
+body :where(.dashboard-actions,.dashboard-grid,.admin-management-grid,.admin-monitor-grid,.detail-grid,.insight-grid) { gap: 18px !important; }
+
+/* Responsive polish */
+@media (max-width: 760px) {
+  body :where(main,.page-shell,.progress-section) { padding-left: 16px; padding-right: 16px; }
+  body :where(.dashboard-hero,.faculty-page-hero,.admin-page-hero,.modules-hero) { padding: 24px !important; border-radius: 20px !important; }
+  body :where(.card,.card-v6,.dashboard-action,.activity-card,.detail-card,.detail-panel,.admin-management-card,.admin-monitor-card) { padding: 18px !important; }
+  body :where(table) { min-width: 620px; }
+  body :where(.platform-header,.site-header) { padding-left: 14px; padding-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

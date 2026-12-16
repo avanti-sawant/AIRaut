@@ -1,0 +1,26 @@
+AIraut V6 local integration test package
+
+Built from the uploaded AIraut-dashboard-test-v5 baseline.
+
+Included changes:
+- Student dashboard My Modules link now opens student-modules.php.
+- Student module overview shows modules linked to the student's active class programme, including draft modules as a preparation roadmap.
+- New student-module.php shows only published activities assigned to the student's active class and released with assignment status open.
+- Student activity and submission lookup is restricted to open assignments.
+- Faculty dashboard includes Activities & Release.
+- New faculty-activities.php allows assigned faculty to customise guidance and save an assignment as assigned or release it as open. Released instructions are locked.
+- Faculty review includes explicit approve / request revision decision.
+- Student can submit a new attempt only after the latest submission is marked needs_revision.
+
+Database state expected:
+- modules table exists with six module records.
+- activities.module_id and activities.activity_number exist.
+- activity_assignments custom_instructions, supplementary_guidance, released_at exist.
+- submissions.faculty_decision exists.
+
+Do not re-run the earlier migration scripts. This ZIP contains PHP/assets only and does not alter the database.
+
+Important limitations before production:
+- The twelve activity rows are placeholders and remain draft until AIraut finalises and publishes actual curriculum content. Faculty can release only published activities.
+- The existing published AIraut Test Reflection can be used for a controlled local end-to-end release test.
+- Full browser testing, regression testing of all roles, production credential setup and Hostinger deployment remain required.

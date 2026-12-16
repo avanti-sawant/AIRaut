@@ -1,0 +1,102 @@
+/* AIraut V10 — page-layout correction layer.
+   Loaded last. Scoped to portal components so the public homepage remains unchanged. */
+:root{--a10-paper:#f8f7f1;--a10-white:#fffefa;--a10-ink:#15334d;--a10-muted:#627789;--a10-teal:#087d75;--a10-cyan:#0b9a9d;--a10-mint:#e5f2e9;--a10-blue:#eaf2f8;--a10-line:rgba(21,51,77,.14);--a10-shadow:0 14px 38px rgba(21,51,77,.06)}
+*{box-sizing:border-box}
+body.platform-page{background:var(--a10-paper)!important;color:var(--a10-ink)!important}
+body.platform-page main{width:min(1320px,calc(100% - 80px))!important;max-width:1320px!important;margin-inline:auto!important}
+body.platform-page :where(p){line-height:1.62!important}
+body.platform-page :where(h1,h2,h3){text-wrap:balance}
+/* STUDENT: full-width welcoming hero; explicitly undo the old shared .dashboard-intro grid. */
+body.platform-page .student-dashboard{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:clamp(44px,6vw,78px) 0 clamp(54px,6vw,82px)!important}
+body.platform-page .student-dashboard .dashboard-intro{display:block!important;position:relative!important;max-width:none!important;width:100%!important;margin:0 0 clamp(34px,4vw,52px)!important;padding:clamp(34px,5vw,62px)!important;border:1px solid rgba(8,125,117,.13)!important;border-radius:28px!important;background:linear-gradient(112deg,#fffefa 0%,#eff7f1 62%,#eaf3f7 100%)!important;box-shadow:var(--a10-shadow)!important;overflow:hidden}
+body.platform-page .student-dashboard .dashboard-intro:after{content:"";position:absolute;right:-90px;top:-125px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(8,125,117,.13);box-shadow:0 0 0 28px rgba(8,125,117,.035),0 0 0 58px rgba(8,125,117,.025);pointer-events:none}
+body.platform-page .student-dashboard .dashboard-intro .eyebrow{margin:0 0 24px!important;font-size:11px!important;letter-spacing:.19em!important;font-weight:800!important;color:var(--a10-teal)!important}
+body.platform-page .student-dashboard .dashboard-intro h1{display:block!important;max-width:1050px!important;margin:0!important;font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(54px,7vw,92px)!important;line-height:1.02!important;letter-spacing:-.055em!important;font-weight:600!important}
+body.platform-page .student-dashboard .dashboard-intro h1 span{display:block!important;color:var(--a10-teal)!important}
+body.platform-page .student-dashboard .dashboard-lead{display:block!important;max-width:760px!important;margin:24px 0 0!important;font-size:clamp(18px,1.65vw,22px)!important;line-height:1.55!important;color:var(--a10-muted)!important}
+body.platform-page .journey-panel{padding:clamp(26px,3.5vw,44px)!important;border-radius:24px!important;background:var(--a10-white)!important;border:1px solid var(--a10-line)!important;box-shadow:var(--a10-shadow)!important}
+body.platform-page .journey-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+body.platform-page .journey-step{min-height:170px!important;padding:26px!important}
+body.platform-page .dashboard-actions,body.platform-page .progress-snapshot{margin-top:34px!important}
+/* FACULTY: one coherent welcome, then a balanced cohort card. */
+body:has(.dashboard-hero) main{width:min(1320px,calc(100% - 80px))!important;max-width:1320px!important}
+body .dashboard-hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"eyebrow" "title" "copy"!important;grid-template-rows:auto auto auto!important;align-content:start!important;align-items:start!important;gap:0!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:clamp(24px,3vw,38px) 0 clamp(28px,3vw,40px)!important;padding:clamp(34px,5vw,62px)!important;border:1px solid rgba(8,125,117,.13)!important;border-radius:28px!important;background:linear-gradient(112deg,#fffefa 0%,#eff7f1 100%)!important;box-shadow:var(--a10-shadow)!important}
+body .dashboard-hero .dashboard-eyebrow{grid-area:eyebrow!important;margin:0 0 24px!important;font-size:11px!important;letter-spacing:.19em!important}
+body .dashboard-hero h1{grid-area:title!important;max-width:1000px!important;margin:0!important;font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(54px,6.6vw,86px)!important;line-height:1.02!important;letter-spacing:-.055em!important;font-weight:600!important}
+body .dashboard-hero h1 span{color:var(--a10-teal)!important}
+body .dashboard-hero .dashboard-intro{display:block!important;grid-area:copy!important;align-self:auto!important;max-width:850px!important;width:100%!important;margin:22px 0 0!important;padding:0!important;font-size:clamp(18px,1.55vw,21px)!important;line-height:1.6!important;color:var(--a10-muted)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body .dashboard-section{max-width:none!important;width:100%!important;margin:0 0 42px!important;padding:0!important;border:0!important}
+body .dashboard-section .section-heading{align-items:center!important;margin:0 0 18px!important;padding:0 0 14px!important}
+body .cohort-overview{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)!important;align-items:stretch!important;gap:26px!important;width:100%!important;max-width:none!important;margin:0!important;padding:clamp(26px,3vw,38px)!important;border:1px solid var(--a10-line)!important;border-radius:24px!important;background:var(--a10-white)!important;box-shadow:var(--a10-shadow)!important}
+body .cohort-main{min-width:0!important;max-width:none!important}
+body .cohort-main h2{font-size:clamp(30px,3vw,44px)!important;line-height:1.12!important;overflow-wrap:normal!important;word-break:normal!important;margin:10px 0 14px!important}
+body .cohort-main p{font-size:16px!important;max-width:560px!important}
+body .cohort-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:stretch!important;gap:12px!important;border:0!important}
+body .stat-item{min-height:116px!important;padding:20px!important;border-radius:18px!important}
+body .stat-item strong{font-size:clamp(30px,3.2vw,42px)!important}
+body .faculty-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+body .faculty-action{min-height:150px!important;padding:26px!important;display:flex!important;align-items:center!important;gap:20px!important}
+body .faculty-action .action-content h2,body .faculty-action .action-content h3{font-size:clamp(22px,2vw,28px)!important;line-height:1.18!important}
+/* Faculty inner pages: page title and supporting copy flow vertically, not in narrow split columns. */
+body:has(.faculty-page-hero) main{width:min(1320px,calc(100% - 80px))!important}
+body .faculty-page-hero{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:clamp(28px,4vw,48px) 0 30px!important;padding:clamp(38px,5vw,62px)!important;border:1px solid rgba(8,125,117,.12)!important;border-radius:26px!important;background:linear-gradient(112deg,#fffefa,#eff7f1)!important;box-shadow:var(--a10-shadow)!important}
+body .faculty-page-hero .faculty-page-label{margin:0 0 22px!important;font-size:11px!important;letter-spacing:.18em!important}
+body .faculty-page-hero h1{max-width:1080px!important;margin:0!important;font-size:clamp(48px,6.2vw,82px)!important;line-height:1.04!important;letter-spacing:-.055em!important}
+body .faculty-page-hero p{max-width:850px!important;margin:22px 0 0!important;font-size:clamp(17px,1.5vw,20px)!important;line-height:1.62!important}
+body:has(.faculty-page-hero) .cohort-overview{grid-template-columns:minmax(0,1fr)!important;gap:20px!important;padding:clamp(24px,3vw,36px)!important}
+body:has(.faculty-page-hero) .section-heading-row{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;justify-content:space-between!important;gap:18px!important;padding-bottom:24px!important}
+body:has(.faculty-page-hero) .cohort-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;border:0!important;gap:14px!important}
+/* Institution pages: neutralise legacy .hero and .dashboard-intro grid rules. */
+body:has(main .hero) main{width:min(1320px,calc(100% - 80px))!important;max-width:1320px!important}
+body .hero{display:block!important;min-height:0!important;height:auto!important;max-width:none!important;margin:clamp(24px,3vw,38px) 0 30px!important;padding:clamp(38px,5vw,62px)!important;border:1px solid rgba(8,125,117,.12)!important;border-radius:26px!important;background:linear-gradient(112deg,#fffefa,#eff7f1)!important;box-shadow:var(--a10-shadow)!important}
+body .hero h1{max-width:1050px!important;margin:0!important;font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(48px,6vw,80px)!important;line-height:1.04!important;letter-spacing:-.055em!important}
+body .hero :where(.hero-copy,.hero-text,.hero-description){display:block!important;max-width:850px!important;margin:22px 0 0!important;font-size:clamp(17px,1.5vw,20px)!important;line-height:1.62!important}
+body .section-intro{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)!important;gap:clamp(24px,4vw,56px)!important;align-items:center!important;width:100%!important;max-width:none!important}
+body .section-intro>*{min-width:0!important}
+body .intro-copy{padding:0!important}
+/* Progress, report, monitoring, directory data layouts. */
+body :where(.metrics,.institution-metrics,.admin-overview){grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:14px!important;min-width:0!important}
+body :where(.metric,.institution-metric,.admin-overview-item,.stat-item){min-width:0!important;overflow-wrap:anywhere!important}
+body :where(.admin-section,.dashboard-section,.section-block,.report-section){margin-block:clamp(28px,3.5vw,46px)!important}
+body :where(.admin-section-heading,.section-heading){gap:18px!important;flex-wrap:wrap!important}
+body :where(.admin-section-heading h2,.section-heading h2){line-height:1.15!important;overflow-wrap:normal!important}
+body :where(.admin-form-panel,.detail-panel,.detail-card,.content-card,.activity-card,.feedback-card,.module-card,.cohort-detail-panel,.insight){padding:clamp(24px,3vw,38px)!important;min-width:0!important}
+body :where(table){width:100%!important;table-layout:auto!important}
+body :where(th,td){padding:16px 18px!important;line-height:1.5!important;overflow-wrap:normal!important}
+body .admin-table-action,body .learner-action,body .review-link,body .table-action>a{position:relative!important;z-index:5!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-width:104px!important;min-height:46px!important;padding:11px 18px!important;border-radius:999px!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+body .admin-table-action>*,body .learner-action>*,body .review-link>*{pointer-events:none!important}
+body .table-action{position:relative!important;z-index:4!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important}
+body .learner-action{background:var(--a10-mint)!important;color:#075d59!important;border:1px solid rgba(8,125,117,.14)!important}
+body .review-link{background:var(--a10-teal)!important;color:white!important}
+/* Admin: keep the strong dashboard but prevent narrow labels and compressed card interiors. */
+body .admin-dashboard-page{width:min(1320px,calc(100% - 80px))!important;max-width:1320px!important}
+body .admin-dashboard-page .platform-intro{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:28px!important}
+body .admin-dashboard-page .platform-intro h1{max-width:1000px!important}
+body .admin-dashboard-page .admin-overview{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+body .admin-dashboard-page .admin-overview-item{padding:24px!important;min-height:142px!important}
+body .admin-dashboard-page .admin-management-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+body .admin-dashboard-page .admin-management-card{min-height:160px!important;padding:28px!important;gap:20px!important}
+body .admin-dashboard-page .admin-card-content h3{line-height:1.2!important}
+body .admin-dashboard-page .admin-card-content p{max-width:560px!important;line-height:1.62!important}
+/* Global responsive corrections */
+@media(max-width:1050px){
+ body.platform-page main,body:has(.dashboard-hero) main,body:has(.faculty-page-hero) main,body:has(main .hero) main,body .admin-dashboard-page{width:calc(100% - 48px)!important}
+ body .admin-dashboard-page .admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .dashboard-hero h1,body .faculty-page-hero h1,body .hero h1{font-size:clamp(44px,6.5vw,68px)!important}
+ body .cohort-overview{grid-template-columns:1fr!important}
+}
+@media(max-width:700px){
+ body.platform-page main,body:has(.dashboard-hero) main,body:has(.faculty-page-hero) main,body:has(main .hero) main,body .admin-dashboard-page{width:calc(100% - 32px)!important}
+ body.platform-page .student-dashboard .dashboard-intro,body .dashboard-hero,body .faculty-page-hero,body .hero{padding:28px 22px!important;border-radius:20px!important}
+ body.platform-page .student-dashboard .dashboard-intro h1,body .dashboard-hero h1,body .faculty-page-hero h1,body .hero h1{font-size:clamp(40px,10vw,58px)!important}
+ body.platform-page .journey-steps,body .faculty-actions{grid-template-columns:1fr!important}
+ body .cohort-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .section-intro{grid-template-columns:1fr!important}
+ body .admin-dashboard-page .platform-intro{grid-template-columns:1fr!important}
+ body .admin-dashboard-page .admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .admin-dashboard-page .admin-management-grid{grid-template-columns:1fr!important}
+ body :where(.admin-form-panel,.detail-panel,.detail-card,.content-card,.activity-card,.feedback-card,.module-card,.cohort-detail-panel,.insight){padding:22px!important}
+ body .platform-header{gap:10px!important}
+ body .platform-header-right{gap:7px!important}
+}
+@media(max-width:430px){body .cohort-stats,body .admin-dashboard-page .admin-overview{grid-template-columns:1fr!important}body .platform-header-right .back-link{font-size:11px!important;padding:8px 10px!important}}

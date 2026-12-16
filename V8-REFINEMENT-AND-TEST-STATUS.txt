@@ -1,0 +1,24 @@
+AIraut V8 — Final Experience Refinement
+
+WHAT CHANGED
+- Added assets/css/airaut-experience-v8.css as a shared presentation layer for the portal and entry experience.
+- Refined the admin dashboard metric layout, management cards, hierarchy, spacing and responsive behaviour.
+- Refined the faculty dashboard hero, cohort overview, action cards and section rhythm to reduce oversized empty space and improve scanning.
+- Refined the role gateway and student-login entry screens so they use the same AIraut visual language.
+- Improved the institution directory View action hit area and keyboard focus treatment.
+- Applied the shared stylesheet to the PHP application pages and the role/login HTML pages. The public homepage index.php is intentionally unchanged.
+
+PRESERVATION
+- Existing PHP queries, session/authentication checks, form actions, route destinations and database operations were not intentionally rewritten for this visual pass.
+- No database migration is included or required for these visual changes.
+
+VALIDATION PERFORMED
+- PHP CLI syntax check: all 36 root-level PHP files passed.
+- Local stylesheet reference check: no broken local stylesheet references were found in the checked PHP/HTML pages.
+- The ZIP contains one project root folder: AIraut-dashboard-test-v7.
+
+IMPORTANT TEST STATUS
+- A browser-based visual run and authenticated database workflow test could not be completed in this environment.
+- Before Hostinger deployment, test each role login, dashboard navigation, forms, institution View links, faculty review/approval, student submission, and admin create/update flows on the local XAMPP database.
+- Keep the previous V6/V7 folders and database backup until the full smoke test is complete.
+- Do not overwrite live Hostinger files until the local smoke test and production configuration review are complete.

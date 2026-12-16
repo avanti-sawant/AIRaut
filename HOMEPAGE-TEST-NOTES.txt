@@ -1,0 +1,24 @@
+AIraut homepage integration — V4 polish test package
+===================================================
+
+WHAT'S UPDATED
+- Tightened the space between navigation and hero content.
+- Made Platform Sign In prominent in the header and hero.
+- Added a prominent platform access band with Student, Faculty, Institution, and Admin pathways.
+- Gave the five capability cards stronger pastel surfaces, numbered markers, and clearer interaction cues.
+- Kept Vision and Mission in a balanced mid-page section before platform access and impact.
+- Upscaled and sharpened the existing generated hero asset; replace it with an authentic high-resolution AIraut photo before public launch.
+- Updated platform/login return links to the PHP homepage (index.php).
+- Existing portal/backend files remain in the test copy.
+
+HOW TO TEST
+1. Extract into a new folder under C:\xampp\htdocs, e.g. AIraut-homepage-test-v4.
+2. Start Apache and MySQL in XAMPP.
+3. Open http://localhost/AIraut-homepage-test-v4/
+4. Test mobile nav, platform CTA, each role link, and skill card click behaviour.
+5. Login runtime behavior is not certified by this packaging step; test against a safe test database before public deployment.
+
+IMPORTANT
+- Original AIRaut-main folder is untouched.
+- This ZIP is for local testing only; do not upload to production before reviewing.
+- Verify all impact figures and obtain consent for authentic student imagery before public launch.

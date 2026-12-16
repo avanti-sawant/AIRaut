@@ -1,0 +1,28 @@
+AIraut V10 — layout correction layer
+
+This package builds on the V9 PHP/MySQL project and adds a final page-scoped CSS correction layer.
+
+Focus areas:
+- Student dashboard: restores the intro to a full-width welcome panel and explicitly removes the legacy two-column .dashboard-intro grid collision.
+- Faculty dashboard: creates a single-column welcome hierarchy, then lays out cohort details and metrics in a responsive card.
+- Faculty inner pages: gives headings and supporting copy a consistent full-width flow.
+- Institution pages: neutralises legacy .hero and .dashboard-intro layout collisions; balances content and data sections.
+- Admin: preserves the dashboard's existing design direction while preventing metric and management-card compression.
+- Action links: gives View, Review and learner action anchors complete, visible hit areas, with child icons/text inheriting the anchor click.
+- Responsive: provides explicit tablet/mobile grids and content widths.
+
+The old index.html remains only as a compatibility redirect to index.php. The current PHP homepage is retained.
+
+No database schema, credentials, queries, authentication, or submission workflow was intentionally changed.
+
+Validation performed in this package:
+- PHP syntax lint across all root-level PHP files.
+- ZIP integrity check.
+- Static verification that the V10 stylesheet is linked after V9 on every page that already linked V9.
+
+Not performed here:
+- Browser rendering at multiple viewport sizes.
+- Authenticated end-to-end tests against the user's local MySQL database.
+- Production deployment validation.
+
+Do not deploy to Hostinger until those tests pass.

@@ -1,0 +1,33 @@
+<?php
+require_once __DIR__ . '/auth/session.php'; require_once __DIR__ . '/config/database.php'; require_role('faculty');
+$userId=(int)current_user_id(); $message=''; $error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    require_csrf_token();
+    try {
+        $facService = new FacultyService($conn);
+        $message = $facService->assignOrReleaseActivity(
+            $userId,
+            (int) ($_POST['class_id'] ?? 0),
+            (int) ($_POST['activity_id'] ?? 0),
+            trim((string) ($_POST['custom_instructions'] ?? '')),
+            trim((string) ($_POST['supplementary_guidance'] ?? '')),
+            (($_POST['release_action'] ?? 'assigned') === 'open')
+        );
+    } catch (Throwable $e) {
+        $error = $e->getMessage();
+    }
+}
+$stmt=$conn->prepare("SELECT c.id,c.name FROM classes c INNER JOIN faculty_assignments fa ON fa.class_id=c.id WHERE fa.faculty_user_id=? AND fa.status='active' AND c.status='active' ORDER BY c.name");$stmt->bind_param('i',$userId);$stmt->execute();$classes=$stmt->get_result()->fetch_all(MYSQLI_ASSOC);$stmt->close();
+$activities=$conn->query("SELECT id,title,module_id FROM activities WHERE status='published' ORDER BY module_id, title")->fetch_all(MYSQLI_ASSOC);
+$stmt=$conn->prepare("SELECT aa.id,aa.status,aa.released_at,aa.custom_instructions,aa.supplementary_guidance,c.name class_name,a.title activity_title FROM activity_assignments aa INNER JOIN classes c ON c.id=aa.class_id INNER JOIN activities a ON a.id=aa.activity_id INNER JOIN faculty_assignments fa ON fa.class_id=c.id AND fa.faculty_user_id=? AND fa.status='active' ORDER BY aa.assigned_at DESC");$stmt->bind_param('i',$userId);$stmt->execute();$assignments=$stmt->get_result()->fetch_all(MYSQLI_ASSOC);$stmt->close();
+function h($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
+?><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activities & Release · AIraut</title><link rel="stylesheet" href="style.css"><style>body{margin:0;background:#faf9f5;color:#102a43}.wrap{max-width:1100px;margin:auto;padding:40px 5vw 70px}.nav{display:flex;justify-content:space-between;gap:18px}.nav a{color:#102a43;text-decoration:none;font-weight:700}.hero{padding:55px 0 25px}.eyebrow{color:#008892;font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(38px,5vw,62px);margin:12px 0}.hero p{color:#5b6f80;line-height:1.7}.panel{background:#fff;border:1px solid #e2e8e4;border-radius:18px;padding:25px;margin:18px 0}.field{margin:16px 0}.field label{display:block;font-weight:700;margin-bottom:8px}.field select,.field textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd8d2;border-radius:9px;font:inherit;color:#102a43;background:#fff}.field textarea{min-height:95px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:13px 18px;background:#008892;color:white;font-weight:800;cursor:pointer}.btn.secondary{background:#eaf1ee;color:#102a43}.notice{padding:13px 16px;border-radius:10px;margin:14px 0;background:#eaf6ef;color:#205a3b}.error{background:#fff0ef;color:#9c2c27}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:left;padding:12px;border-bottom:1px solid #e7ece9}.muted{color:#647587;font-size:14px}</style>    <link rel="stylesheet" href="assets/css/airaut-design-system.css">
+    <link rel="stylesheet" href="assets/css/airaut-experience-v7.css">
+    <link rel="stylesheet" href="assets/css/airaut-experience-v8.css">
+  <link rel="stylesheet" href="assets/css/airaut-experience-v9.css">
+  <link rel="stylesheet" href="assets/css/airaut-experience-v10.css">
+  <link rel="stylesheet" href="assets/css/airaut-experience-v11.css">
+</head><body><main class="wrap"><nav class="nav"><a href="faculty-dashboard.php">← Faculty dashboard</a><a href="logout.php">Logout</a></nav><section class="hero"><div class="eyebrow">FACULTY WORKSPACE</div><h1>Activities &amp; release</h1><p>Choose a published AIraut activity, adapt the guidance for your class, and decide when students can access it. Once released, instructions are locked.</p></section>
+<?php if($message):?><div class="notice"><?=h($message)?></div><?php endif;?><?php if($error):?><div class="notice error"><?=h($error)?></div><?php endif;?>
+<section class="panel"><h2>Prepare an activity</h2><?php if(!$classes):?><p class="muted">No active classes are currently assigned to your faculty account.</p><?php elseif(!$activities):?><p class="muted">There are no published activities available to release yet. Draft curriculum placeholders are intentionally not student-visible.</p><?php else:?><form method="post"><input type="hidden" name="csrf_token" value="<?=h(csrf_token())?>"><div class="field"><label for="class_id">Your class</label><select id="class_id" name="class_id" required><option value="">Choose a class</option><?php foreach($classes as $c):?><option value="<?= (int)$c['id']?>"><?=h($c['name'])?></option><?php endforeach;?></select></div><div class="field"><label for="activity_id">Published activity</label><select id="activity_id" name="activity_id" required><option value="">Choose an activity</option><?php foreach($activities as $a):?><option value="<?= (int)$a['id']?>"><?=h($a['title'])?></option><?php endforeach;?></select></div><div class="field"><label for="custom_instructions">Class-specific instructions</label><textarea id="custom_instructions" name="custom_instructions" placeholder="Adapt the activity instructions for your students..."></textarea></div><div class="field"><label for="supplementary_guidance">Supplementary guidance (optional)</label><textarea id="supplementary_guidance" name="supplementary_guidance" placeholder="Add examples, local context or additional support..."></textarea></div><div class="actions"><button class="btn secondary" type="submit" name="release_action" value="assigned">Save without releasing</button><button class="btn" type="submit" name="release_action" value="open">Release to students →</button></div></form><?php endif;?></section>
+<section class="panel"><h2>Assignments for your classes</h2><?php if(!$assignments):?><p class="muted">No activities have been assigned yet.</p><?php else:?><table class="table"><thead><tr><th>Activity</th><th>Class</th><th>Status</th><th>Released at</th></tr></thead><tbody><?php foreach($assignments as $a):?><tr><td><?=h($a['activity_title'])?></td><td><?=h($a['class_name'])?></td><td><?=h($a['status'])?></td><td><?=h($a['released_at']?:'Not released')?></td></tr><?php endforeach;?></tbody></table><?php endif;?></section></main></body></html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter AIraut | AIraut</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .role-entry-page { min-height: 100vh; background: #faf9f5; color: #102a43; }
+        .login-header { width: 100%; padding: 38px 5vw; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; }
+        .login-logo img { width: 105px; display: block; }
+        .back-link { color: #102a43; text-decoration: none; font-size: 15px; font-weight: 700; }
+        .back-link:hover { color: #008892; }
+        .role-entry { max-width: 1280px; margin: 0 auto; padding: 105px 5vw 120px; }
+        .role-entry-eyebrow { color: #008892; font-size: 12px; font-weight: 700; letter-spacing: 4px; margin-bottom: 28px; }
+        .role-entry h1 { max-width: 900px; margin: 0; font-size: clamp(56px, 7vw, 94px); line-height: .94; letter-spacing: -4px; font-weight: 750; }
+        .role-entry h1 span { color: #008892; }
+        .role-entry-intro { max-width: 680px; margin-top: 30px; color: #526777; font-size: 19px; line-height: 1.65; }
+        .role-section { margin-top: 75px; }
+        .role-section-heading { padding: 22px 0; border-top: 1px solid #dedbd2; border-bottom: 1px solid #dedbd2; display: flex; justify-content: space-between; gap: 25px; }
+        .role-section-heading span:first-child { color: #008892; font-size: 12px; font-weight: 700; letter-spacing: 4px; }
+        .role-section-heading span:last-child { color: #718096; font-size: 14px; }
+        .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 35px; }
+        .role-option { position: relative; min-height: 215px; padding: 30px; box-sizing: border-box; border: 1px solid #d9d5cb; background: #fffefa; text-align: left; cursor: pointer; transition: border-color .25s ease, background .25s ease, transform .25s ease; }
+        .role-option:hover { border-color: #008892; transform: translateY(-3px); }
+        .role-option.active { border-color: #008892; background: #eaf6f5; }
+        .role-option-number { color: #c79d4d; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+        .role-option h2 { margin: 42px 0 10px; font-size: 25px; letter-spacing: -.7px; }
+        .role-option p { margin: 0; color: #718096; font-size: 14px; line-height: 1.55; }
+        .role-option-arrow { position: absolute; right: 25px; bottom: 25px; color: #008892; font-size: 18px; }
+        .login-panel { display: grid; grid-template-columns: 1.1fr .9fr; margin-top: 55px; border: 1px solid #d9d5cb; background: #fffefa; }
+        .login-panel-main { padding: 48px; }
+        .login-panel-context { padding: 48px; background: #e5f5f4; border-left: 1px solid #dedbd2; display: flex; flex-direction: column; justify-content: center; }
+        .login-context-label { color: #008892; font-size: 11px; font-weight: 700; letter-spacing: 3px; margin-bottom: 18px; }
+        .login-context-title { margin: 0; font-size: 34px; letter-spacing: -1px; }
+        .login-context-text { margin-top: 15px; color: #526777; font-size: 15px; line-height: 1.65; }
+        .selected-pathway { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; color: #008892; font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+        .selected-pathway-mark { width: 8px; height: 8px; border-radius: 50%; background: #008892; }
+        .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 22px; border: 1px solid #102a43; background: #ffffff; color: #102a43; text-decoration: none; font-size: 15px; font-weight: 700; border-radius: 99px; transition: background .2s ease; }
+        .google-btn:hover { background: #eef7f6; border-color: #008892; }
+        .oauth-divider { display: flex; align-items: center; gap: 12px; color: #718096; font-size: 11px; font-weight: 700; letter-spacing: 2px; margin: 20px 0; }
+        .oauth-divider::before, .oauth-divider::after { content: ""; flex: 1; height: 1px; background: #dedbd2; }
+        .login-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-field { display: flex; flex-direction: column; gap: 9px; }
+        .form-field-row { display: flex; justify-content: space-between; align-items: center; }
+        .form-field label { color: #102a43; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+        .field-link { color: #008892; font-size: 12px; font-weight: 700; text-decoration: none; }
+        .field-link:hover { text-decoration: underline; }
+        .form-field input { width: 100%; box-sizing: border-box; padding: 16px 18px; border: 1px solid #d9d5cb; background: #faf9f5; color: #102a43; font-family: inherit; font-size: 16px; outline: none; }
+        .form-field input:focus { border-color: #008892; }
+        .login-submit { margin-top: 6px; padding: 16px 24px; border: 1px solid #102a43; background: #102a43; color: white; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .25s ease; }
+        .login-submit:hover { background: #008892; border-color: #008892; }
+        .login-submit:disabled { opacity: .65; cursor: not-allowed; }
+        .student-register-box { margin-top: 22px; padding: 16px 18px; border: 1px solid #cde4e2; background: #f4faf9; border-radius: 14px; font-size: 14px; line-height: 1.6; }
+        .student-register-box a { color: #008892; font-weight: 700; text-decoration: none; }
+        .student-register-box a:hover { text-decoration: underline; }
+        .login-note { margin-top: 18px; color: #718096; font-size: 13px; line-height: 1.6; }
+        .login-note a { color: #008892; text-decoration: none; font-weight: 700; }
+        .login-error { margin-bottom: 22px; padding: 15px 17px; border: 1px solid #e1d2bf; background: #fff8ef; color: #7a5a2a; font-size: 14px; line-height: 1.5; border-radius: 10px; }
+        .login-info { margin-bottom: 22px; padding: 15px 17px; border: 1px solid #b8dedb; background: #eaf6f5; color: #102a43; font-size: 14px; line-height: 1.5; border-radius: 10px; }
+        .login-footer { max-width: 1280px; margin: 0 auto; padding: 35px 5vw 45px; border-top: 1px solid #dedbd2; color: #718096; font-size: 14px; box-sizing: border-box; }
+        .login-footer strong { color: #102a43; }
+        @media (max-width: 1000px) { .role-grid { grid-template-columns: repeat(2, 1fr); } .login-panel { grid-template-columns: 1fr; } .login-panel-context { border-left: none; border-top: 1px solid #dedbd2; } }
+        @media (max-width: 700px) { .login-header { padding: 25px 24px; } .role-entry { padding: 80px 24px 90px; } .role-entry h1 { font-size: clamp(48px, 14vw, 72px); letter-spacing: -3px; } .role-grid { grid-template-columns: 1fr; } .login-panel-main, .login-panel-context { padding: 30px; } }
+    </style>
+    <link rel="stylesheet" href="assets/css/airaut-experience-v8.css">
+    <link rel="stylesheet" href="assets/css/airaut-experience-v9.css">
+</head>
+<body>
+<div class="role-entry-page">
+    <header class="login-header">
+        <a href="platform.html" class="login-logo"><img src="assets/airaut-logo.png" alt="AIraut"></a>
+        <a href="platform.html" class="back-link">← Back to AIraut</a>
+    </header>
+
+    <main class="role-entry">
+        <div class="role-entry-eyebrow">AIraut PLATFORM</div>
+        <h1>Who are <span>you?</span></h1>
+        <p class="role-entry-intro">
+            Choose your pathway to enter AIraut. Students can register or sign in with Google or Email &amp; Password, then enter their institution/cohort joining code.
+        </p>
+
+        <section class="role-section">
+            <div class="role-section-heading">
+                <span>CHOOSE YOUR PATHWAY</span>
+                <span>Login access varies by role</span>
+            </div>
+
+            <div class="role-grid">
+                <button type="button" class="role-option active" data-role="student"
+                    data-title="Your readiness journey starts here."
+                    data-eyebrow="STUDENT PATHWAY"
+                    data-description="Sign in or create your student account, then enter your cohort joining code to unlock your modules.">
+                    <span class="role-option-number">01</span>
+                    <h2>Student</h2>
+                    <p>Learn. Explore. Build.</p>
+                    <span class="role-option-arrow">→</span>
+                </button>
+
+                <button type="button" class="role-option" data-role="faculty"
+                    data-title="Support learning through evidence."
+                    data-eyebrow="FACULTY PATHWAY"
+                    data-description="Facilitate cohorts, share cohort joining codes with students, and review student work.">
+                    <span class="role-option-number">02</span>
+                    <h2>Faculty</h2>
+                    <p>Facilitate. Review. Support.</p>
+                    <span class="role-option-arrow">→</span>
+                </button>
+
+                <button type="button" class="role-option" data-role="institution"
+                    data-title="See readiness across your institution."
+                    data-eyebrow="INSTITUTION PATHWAY"
+                    data-description="Create cohorts, issue cohort joining codes, invite faculty, and track readiness across your institution.">
+                    <span class="role-option-number">03</span>
+                    <h2>Institution</h2>
+                    <p>Manage. Invite. Progress.</p>
+                    <span class="role-option-arrow">→</span>
+                </button>
+
+                <button type="button" class="role-option" data-role="admin"
+                    data-title="Manage the AIraut system."
+                    data-eyebrow="ADMIN PATHWAY"
+                    data-description="Manage institutions, cohorts, programmes, users and system reporting.">
+                    <span class="role-option-number">04</span>
+                    <h2>Admin</h2>
+                    <p>Manage. Monitor. Report.</p>
+                    <span class="role-option-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-panel-main">
+                <div class="selected-pathway">
+                    <span class="selected-pathway-mark"></span>
+                    <span id="pathwayEyebrow">STUDENT PATHWAY</span>
+                </div>
+
+                <div id="loginInfo" class="login-info" style="display:none;"></div>
+                <div id="loginError" class="login-error" style="display:none;"></div>
+
+                <div id="studentGoogleSection">
+                    <a href="auth/google-login.php?role=student" class="google-btn" id="googleSignInLink">
+                        <span>Continue with Google</span>
+                    </a>
+                    <div class="oauth-divider">OR CONTINUE WITH EMAIL</div>
+                </div>
+
+                <form class="login-form" action="auth/login.php" method="POST" id="loginForm">
+                    <input type="hidden" name="role" id="selectedRole" value="student">
+                    <input type="hidden" name="csrf_token" id="csrfToken" value="">
+
+                    <div class="form-field">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="email" placeholder="Enter your email" autocomplete="username" required>
+                    </div>
+
+                    <div class="form-field">
+                        <div class="form-field-row">
+                            <label for="login-password">Password</label>
+                            <a href="forgot-password.php" class="field-link">Forgot Password?</a>
+                        </div>
+                        <div style="position:relative;display:flex;align-items:center;">
+                            <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required style="padding-right:76px;">
+                            <button type="button" id="toggleLoginPassword" aria-label="Show password" aria-pressed="false" style="position:absolute;right:10px;border:0;background:transparent;color:#008892;font-weight:700;cursor:pointer;padding:8px;">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="login-captcha">Security verification</label>
+                        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <img id="loginCaptchaImage" src="auth/captcha-image.php?purpose=login" alt="CAPTCHA verification" style="height:58px;width:190px;border:1px solid #c5d6d4;border-radius:8px;">
+                            <button type="button" id="refreshLoginCaptcha" style="padding:10px 14px;border:1px solid #102a43;background:#fff;color:#102a43;cursor:pointer;border-radius:99px;">↻ Refresh</button>
+                        </div>
+                        <input type="text" id="login-captcha" name="captcha_code" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Enter characters shown above" required>
+                    </div>
+
+                    <button type="submit" class="login-submit" id="loginSubmit" disabled>
+                        Enter AIraut →
+                    </button>
+                </form>
+
+                <div id="studentRegisterBox" class="student-register-box">
+                    <a id="createAccountLink" href="register.php?role=student">Create account →</a>
+                </div>
+            </div>
+
+            <div class="login-panel-context">
+                <div class="login-context-label">
+                    <span id="contextEyebrow">STUDENT PATHWAY</span>
+                </div>
+                <h2 class="login-context-title" id="contextTitle">Your readiness journey starts here.</h2>
+                <p class="login-context-text" id="contextDescription">
+                    Sign in or create your student account, then enter your cohort joining code to unlock your modules.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="login-footer">
+        <strong>AIraut</strong> — Future Readiness Development System
+    </footer>
+</div>
+
+<script>
+    const roleOptions = document.querySelectorAll('.role-option');
+    const selectedRole = document.getElementById('selectedRole');
+    const pathwayEyebrow = document.getElementById('pathwayEyebrow');
+    const contextEyebrow = document.getElementById('contextEyebrow');
+    const contextTitle = document.getElementById('contextTitle');
+    const contextDescription = document.getElementById('contextDescription');
+    const loginError = document.getElementById('loginError');
+    const loginInfo = document.getElementById('loginInfo');
+    const csrfTokenInput = document.getElementById('csrfToken');
+    const loginSubmit = document.getElementById('loginSubmit');
+    const studentGoogleSection = document.getElementById('studentGoogleSection');
+    const studentRegisterBox = document.getElementById('studentRegisterBox');
+    const staffNote = document.getElementById('staffNote');
+    const loginEmailInput = document.getElementById('login-email');
+
+    let googleOAuthConfigured = false;
+
+    function activateRole(option) {
+        if (!option) return;
+        roleOptions.forEach(item => item.classList.remove('active'));
+        option.classList.add('active');
+
+        const role = option.getAttribute('data-role');
+        if (selectedRole) selectedRole.value = role;
+        if (pathwayEyebrow) pathwayEyebrow.textContent = option.getAttribute('data-eyebrow');
+        if (contextEyebrow) contextEyebrow.textContent = option.getAttribute('data-eyebrow');
+        if (contextTitle) contextTitle.textContent = option.getAttribute('data-title');
+        if (contextDescription) contextDescription.textContent = option.getAttribute('data-description');
+
+        const canSelfRegister = (role === 'student' || role === 'faculty' || role === 'institution');
+        const googleLink = document.getElementById('googleSignInLink');
+        const createAccountLink = document.getElementById('createAccountLink');
+        if (googleLink) googleLink.href = 'auth/google-login.php?role=' + encodeURIComponent(role);
+        if (createAccountLink) createAccountLink.href = 'register.php?role=' + encodeURIComponent(role);
+        if (studentGoogleSection) studentGoogleSection.style.display = googleOAuthConfigured ? 'block' : 'none';
+        if (studentRegisterBox) studentRegisterBox.style.display = canSelfRegister ? 'block' : 'none';
+    }
+
+    roleOptions.forEach(option => {
+        option.addEventListener('click', function () { activateRole(this); });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+    const returnedRole = params.get('role');
+    const prefillEmail = params.get('email');
+
+    if (prefillEmail && loginEmailInput) {
+        loginEmailInput.value = prefillEmail;
+    }
+
+    if (params.get('logged_out') === '1' && loginInfo) {
+        loginInfo.textContent = 'You have been signed out securely.';
+        loginInfo.style.display = 'block';
+    }
+
+    if (returnedRole) {
+        const matchingOption = document.querySelector('.role-option[data-role="' + returnedRole + '"]');
+        if (matchingOption) activateRole(matchingOption);
+    }
+
+    const errorMessages = {
+        empty: 'Please enter your email and password.',
+        invalid: 'The email or password is incorrect for the selected pathway.',
+        inactive: 'Your account is pending review and approval or is currently inactive.',
+        email_unverified: 'Your email address is not verified yet. Please check your inbox or use "Resend verification link" below.',
+        rate_limited: 'Too many sign-in attempts. Please wait 15 minutes before trying again.',
+        role_required: 'Please choose a pathway before signing in.',
+        role_mismatch: 'This account is registered for a different AIraut pathway.',
+        role: 'This account does not have a valid AIraut role.',
+        csrf: 'Your login session could not be verified. Please refresh the page and try again.',
+        oauth_unconfigured: 'Google Sign-In is not configured on this server yet. Please sign in or register using Email & Password.',
+        oauth_uninvited: 'Google Sign-In is available for existing accounts across all roles. New Faculty and Institution accounts must first accept an authorized invitation.',
+        oauth_error: 'Google Sign-In verification failed, expired, or was cancelled. Please try again.',
+        captcha: 'The CAPTCHA characters did not match or expired. Please try again.'
+    };
+
+    if (error && loginError && errorMessages[error]) {
+        loginError.textContent = errorMessages[error];
+        loginError.style.display = 'block';
+    }
+
+    fetch('auth/login-config.php', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+    })
+    .then(r => {
+        if (!r.ok) throw new Error('Unable to load security token.');
+        return r.json();
+    })
+    .then(data => {
+        if (!data || typeof data.csrf_token !== 'string' || data.csrf_token === '') {
+            throw new Error('Invalid security token.');
+        }
+        csrfTokenInput.value = data.csrf_token;
+        loginSubmit.disabled = false;
+        googleOAuthConfigured = Boolean(data.google_oauth_enabled);
+
+        const currentRole = selectedRole ? selectedRole.value : 'student';
+        if (studentGoogleSection) {
+            studentGoogleSection.style.display = googleOAuthConfigured ? 'block' : 'none';
+            const googleLink = document.getElementById('googleSignInLink');
+            if (googleLink) googleLink.href = 'auth/google-login.php?role=' + encodeURIComponent(currentRole);
+        }
+    })
+    .catch(() => {
+        loginSubmit.disabled = true;
+        loginError.textContent = 'Unable to prepare secure login. Please refresh the page and try again.';
+        loginError.style.display = 'block';
+    });
+
+    const refreshLoginCaptcha = document.getElementById('refreshLoginCaptcha');
+    const loginCaptchaImage = document.getElementById('loginCaptchaImage');
+    const loginCaptchaInput = document.getElementById('login-captcha');
+    if (refreshLoginCaptcha && loginCaptchaImage) refreshLoginCaptcha.addEventListener('click', function () {
+        loginCaptchaImage.src = 'auth/captcha-image.php?purpose=login&t=' + Date.now();
+        if (loginCaptchaInput) { loginCaptchaInput.value = ''; loginCaptchaInput.focus(); }
+    });
+
+    const passwordToggle = document.getElementById('toggleLoginPassword');
+    const passwordField = document.getElementById('login-password');
+    if (passwordToggle && passwordField) {
+        passwordToggle.addEventListener('click', function () {
+            const showing = passwordField.type === 'password';
+            passwordField.type = showing ? 'text' : 'password';
+            passwordToggle.textContent = showing ? 'Hide' : 'Show';
+            passwordToggle.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+            passwordToggle.setAttribute('aria-pressed', showing ? 'true' : 'false');
+        });
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+        if (!csrfTokenInput.value) {
+            event.preventDefault();
+            loginError.textContent = 'Your secure login session is not ready. Please wait a moment and try again.';
+            loginError.style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>

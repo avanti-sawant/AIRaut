@@ -1,0 +1,24 @@
+AIraut V7 visual foundation (built on V6)
+
+WHAT CHANGED
+- Added assets/css/airaut-design-system.css.
+- Linked that shared stylesheet after the existing page stylesheets on 32 internal PHP pages.
+- Left index.php (approved homepage) unchanged.
+- No PHP business logic, SQL queries, authentication, sessions, forms, or database schema were intentionally changed.
+
+DESIGN DIRECTION
+- Uses the approved homepage palette: warm paper, deep blue-green ink, teal, mint and soft blue.
+- Adds calmer typography, more breathing room, softer cards, clearer tables and responsive spacing.
+- Preserves each page's existing content and functionality; this is a shared visual foundation, not a full page-by-page content rewrite.
+
+VALIDATION
+- 36 top-level PHP files passed `php -l` syntax checks in the build environment.
+- Shared CSS file exists and all 32 stylesheet references resolve within the project.
+- This package has NOT been browser-tested against the user's local MySQL database or on Hostinger.
+
+SAFE TESTING
+1. Keep the V6 final backup untouched.
+2. Extract this ZIP into a new folder, e.g. AIraut-dashboard-test-v7.
+3. Point the local browser to the new folder and test student, faculty, institution and admin pages.
+4. If a page looks worse or a layout is affected, remove the added stylesheet link from that page (or restore the original V6 copy).
+5. Do not upload to Hostinger until browser regression tests pass.

@@ -1,0 +1,415 @@
+
+/* AIraut V11 — final interaction and spacing refinements.
+   Additive presentation layer only; no PHP/data/workflow changes. */
+:root{
+  --a11-ink:#152f46;
+  --a11-teal:#078d91;
+  --a11-muted:#60758a;
+  --a11-line:#dfe7e3;
+  --a11-paper:#f8f7f1;
+  --a11-mint:#e4f2eb;
+}
+
+/* Faculty: make the REVIEW label as actionable as its arrow. */
+body .attention-row{
+  display:grid!important;
+  grid-template-columns:64px minmax(0,1fr) auto auto!important;
+  align-items:center!important;
+  column-gap:clamp(14px,2vw,28px)!important;
+  min-width:0!important;
+}
+body .attention-info{min-width:0!important}
+body .attention-info strong,
+body .attention-info span{overflow-wrap:anywhere!important}
+body a.attention-status.attention-review-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  min-width:94px!important;
+  padding:10px 15px!important;
+  border-radius:999px!important;
+  color:var(--a11-teal)!important;
+  background:#e8f4f1!important;
+  border:1px solid #d5e9e3!important;
+  font-weight:800!important;
+  letter-spacing:2px!important;
+  text-decoration:none!important;
+  position:relative!important;
+  z-index:6!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  transition:background .18s ease,transform .18s ease!important;
+}
+body a.attention-status.attention-review-link:hover{
+  background:#d8eee7!important;
+  transform:translateY(-1px)!important;
+}
+body a.row-arrow{
+  position:relative!important;
+  z-index:6!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:48px!important;
+  min-height:48px!important;
+  border-radius:50%!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+}
+
+/* Faculty cohort: let each piece breathe; prevent the action column squeezing names. */
+body .cohort-overview{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:22px!important;
+  min-width:0!important;
+}
+body .cohort-summary{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  min-width:0!important;
+}
+body .cohort-stat{
+  min-width:0!important;
+  padding:22px!important;
+  border-radius:18px!important;
+  background:#fffefa!important;
+  border:1px solid var(--a11-line)!important;
+}
+body .learner-list{display:grid!important;gap:12px!important;min-width:0!important}
+body .learner-row{
+  display:grid!important;
+  grid-template-columns:44px minmax(180px,1.5fr) minmax(90px,.55fr) minmax(130px,.8fr) auto!important;
+  align-items:center!important;
+  gap:clamp(12px,1.8vw,24px)!important;
+  padding:20px 24px!important;
+  min-width:0!important;
+  border:1px solid var(--a11-line)!important;
+  border-radius:18px!important;
+  background:#fffefa!important;
+}
+body .learner-info{min-width:0!important}
+body .learner-info strong,
+body .learner-info p{overflow-wrap:anywhere!important}
+body a.learner-action{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-width:112px!important;
+  min-height:46px!important;
+  padding:11px 18px!important;
+  border-radius:999px!important;
+  background:var(--a11-mint)!important;
+  color:#075d59!important;
+  border:1px solid #d3e8df!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:6!important;
+}
+body a.learner-action:hover{background:#d6ece2!important}
+body .learner-progress,body .learner-status{min-width:0!important}
+
+/* Institution: metrics have even columns, internal padding and responsive collapse. */
+body .overview{min-width:0!important}
+body .overview-grid{
+  grid-template-columns:minmax(0,1fr) minmax(280px,.9fr)!important;
+  gap:clamp(28px,5vw,72px)!important;
+  align-items:end!important;
+}
+body .overview-title{max-width:620px!important;overflow-wrap:normal!important}
+body .overview-copy{max-width:560px!important}
+body .metrics{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+  margin-top:54px!important;
+  border:0!important;
+  min-width:0!important;
+}
+body .metrics .metric{
+  min-width:0!important;
+  padding:26px 24px 28px!important;
+  border:1px solid var(--a11-line)!important;
+  border-radius:18px!important;
+  background:#fffefa!important;
+  overflow-wrap:anywhere!important;
+}
+body .metrics .metric-number{font-size:clamp(34px,3.4vw,48px)!important;line-height:1.05!important}
+body .metrics .metric-label{font-size:15px!important;line-height:1.45!important}
+
+/* Student modules: keep the large navigation bar from crowding the first heading. */
+body .modules-page .modules-top{position:relative!important;z-index:2!important}
+body .modules-page .modules-wrap{padding-top:clamp(36px,5vw,58px)!important}
+body .modules-page .modules-hero{padding-top:clamp(38px,5vw,58px)!important}
+body .modules-page .modules-hero h1{max-width:1100px!important;line-height:1.08!important;text-wrap:balance}
+
+/* Tables and card content: consistent comfortable spacing without changing structure. */
+body .admin-table,
+body table{min-width:0!important}
+body .admin-table th,body .admin-table td,
+body table th,body table td{vertical-align:middle!important}
+body .admin-management-card,
+body .admin-overview-item,
+body .module-card{min-width:0!important}
+
+/* Tablet */
+@media(max-width:1000px){
+  body .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body .overview-grid{grid-template-columns:1fr!important;gap:22px!important}
+  body .learner-row{
+    grid-template-columns:38px minmax(0,1fr) minmax(90px,.45fr)!important;
+  }
+  body .learner-status{grid-column:2}
+  body .learner-action{grid-column:3;grid-row:2}
+}
+@media(max-width:650px){
+  body .attention-row{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    row-gap:10px!important;
+    padding:18px!important;
+  }
+  body .attention-status.attention-review-link{grid-column:2;justify-self:start}
+  body .attention-row .row-arrow{grid-column:2;justify-self:end;grid-row:3}
+  body .cohort-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body .learner-row{grid-template-columns:30px minmax(0,1fr)!important;padding:18px!important}
+  body .learner-progress,body .learner-status,body .learner-action{grid-column:2!important;grid-row:auto!important}
+  body .learner-action{justify-self:start!important}
+  body .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  body .metrics .metric{padding:20px 16px!important}
+  body .metrics .metric-number{font-size:34px!important}
+}
+@media(max-width:390px){
+  body .cohort-summary,body .metrics{grid-template-columns:1fr!important}
+}
+
+
+/* V11.1 FINAL — the student title clears the full-height header;
+   the VIEW label is a real link, matching REVIEW interaction. */
+body.modules-page .modules-wrap{
+  padding-top:clamp(24px,3vw,40px)!important;
+}
+body.modules-page .modules-hero{
+  padding-top:clamp(30px,3.5vw,42px)!important;
+}
+body a.attention-status.attention-view-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  min-width:94px!important;
+  padding:10px 15px!important;
+  border-radius:999px!important;
+  color:var(--a11-teal)!important;
+  background:#e8f4f1!important;
+  border:1px solid #d5e9e3!important;
+  font-weight:800!important;
+  letter-spacing:2px!important;
+  text-decoration:none!important;
+  position:relative!important;
+  z-index:6!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  transition:background .18s ease,transform .18s ease!important;
+}
+body a.attention-status.attention-view-link:hover{
+  background:#d8eee7!important;
+  transform:translateY(-1px)!important;
+}
+
+
+/* V12.1 — site-wide layout and typography balance pass.
+   Keep the established AIraut palette; give every role consistent readable rhythm. */
+body {
+  color:#18364e;
+  text-rendering:optimizeLegibility;
+}
+body :where(main,.page-shell,.platform-main,.admin-dashboard-page,.progress-section) {
+  min-width:0!important;
+}
+body :where(h1,h2,h3,h4,p,li,small,strong,span,a,label,td,th) {
+  overflow-wrap:break-word;
+}
+body :where(p,.muted,.helper-text,.section-note,.card-meta,.dashboard-intro p,.platform-intro-text) {
+  line-height:1.62!important;
+}
+body :where(.eyebrow,.section-label,.platform-eyebrow,.role-label,.admin-eyebrow) {
+  line-height:1.4!important;
+  margin-bottom:14px!important;
+  letter-spacing:.14em!important;
+}
+body :where(.card,.card-v6,.dashboard-action,.activity-card,.detail-card,.detail-panel,.cohort-detail-panel,.admin-management-card,.admin-monitor-card,.admin-form-panel,.journey-panel,.stat-card,.metric-card,.module-card,.content-card,.feedback-card) {
+  min-width:0!important;
+  padding:clamp(22px,2.2vw,32px)!important;
+}
+body :where(.dashboard-action h3,.faculty-action h3,.admin-card-content h3,.card h3,.module-card h3) {
+  line-height:1.28!important;
+  margin-bottom:10px!important;
+  overflow-wrap:normal!important;
+}
+body :where(.dashboard-action p,.faculty-action p,.admin-card-content p,.card p,.module-card p) {
+  line-height:1.65!important;
+  margin-top:0!important;
+}
+body :where(.dashboard-section,.admin-section,.attention-section,.section-block,.report-section) {
+  margin-block:clamp(30px,3.2vw,48px)!important;
+}
+body :where(.section-heading,.admin-section-heading,.section-heading-row) {
+  gap:clamp(16px,2vw,28px)!important;
+  margin-bottom:clamp(18px,2vw,28px)!important;
+  min-width:0!important;
+}
+body :where(.section-heading h2,.admin-section-heading h2,.section-heading-row h2) {
+  line-height:1.16!important;
+  max-width:100%!important;
+}
+body :where(.platform-intro,.admin-list-page .platform-intro) {
+  margin-bottom:clamp(28px,3.5vw,48px)!important;
+}
+body :where(.platform-intro h1,.admin-list-page .platform-intro h1,.dashboard-intro h1,.dashboard-hero h1,.faculty-page-hero h1) {
+  line-height:1.08!important;
+  letter-spacing:-.045em!important;
+  text-wrap:balance;
+}
+body :where(.platform-intro-text,.dashboard-lead,.dashboard-intro p,.faculty-page-hero p) {
+  max-width:760px!important;
+  font-size:clamp(16px,1.25vw,19px)!important;
+  line-height:1.68!important;
+}
+/* Fix the modules page's conspicuous blank band after the navigation. */
+body.modules-page .modules-wrap {
+  padding-top:clamp(22px,2.5vw,36px)!important;
+  margin-top:0!important;
+}
+body.modules-page .modules-hero {
+  margin-top:0!important;
+  padding:clamp(30px,3.2vw,44px) clamp(26px,3.2vw,42px)!important;
+}
+body.modules-page .modules-hero h1 {
+  line-height:1.08!important;
+  margin-block:0 16px!important;
+}
+body.modules-page .modules-hero p {
+  max-width:850px!important;
+  line-height:1.65!important;
+}
+/* Faculty cohort overview: content starts on the same inset as the metric cards. */
+body .cohort-overview {
+  padding:clamp(26px,3vw,40px)!important;
+  gap:clamp(20px,2.4vw,32px)!important;
+  align-content:start!important;
+}
+body .cohort-overview > * {min-width:0!important;}
+body .cohort-overview .section-heading-row {
+  padding:0!important;
+  margin:0!important;
+  align-items:center!important;
+}
+body .cohort-overview .section-heading-row > * {min-width:0!important;}
+body .cohort-stats,body .cohort-summary,body .metrics,body .admin-overview {
+  gap:clamp(12px,1.4vw,18px)!important;
+}
+body :where(.cohort-stat,.metrics .metric,.cohort-summary > *, .admin-overview-item) {
+  padding:clamp(20px,2vw,28px)!important;
+  min-width:0!important;
+}
+/* Data tables and div-based admin directories: prevent compressed cells. */
+body table th,body table td,body .admin-table th,body .admin-table td {
+  padding:16px 20px!important;
+  line-height:1.55!important;
+}
+body .admin-table-row > div {
+  min-width:0!important;
+  padding:18px 20px!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+body .admin-table-header > div {
+  padding-top:16px!important;
+  padding-bottom:16px!important;
+  line-height:1.35!important;
+}
+body .admin-table-wrap {overflow-x:auto!important;}
+body :where(.admin-table-action,.table-action,.admin-card-link,.learner-action,.review-link) {
+  flex-shrink:0!important;
+  white-space:nowrap!important;
+}
+/* Faculty review queue has page-local styles; bring its rhythm in line with the rest. */
+body .review-hero {
+  padding:clamp(42px,5vw,68px) 7.2vw clamp(48px,5vw,70px)!important;
+}
+body .review-hero .hero-title {
+  max-width:1000px!important;
+  font-size:clamp(48px,5.4vw,78px)!important;
+  line-height:1.02!important;
+  letter-spacing:-.045em!important;
+}
+body .review-hero .hero-description {
+  margin-top:18px!important;
+  max-width:760px!important;
+  font-size:clamp(16px,1.3vw,19px)!important;
+  line-height:1.65!important;
+}
+body .submissions-section {
+  padding:clamp(42px,4.5vw,64px) 7.2vw 0!important;
+}
+body .submissions-section .section-heading {
+  padding-bottom:20px!important;
+  gap:20px!important;
+}
+body .submission {
+  min-height:0!important;
+  padding:clamp(26px,2.8vw,38px) 0!important;
+  column-gap:clamp(18px,2.2vw,32px)!important;
+}
+body .submission-type {margin-bottom:12px!important;letter-spacing:.18em!important;}
+body .submission-title {font-size:clamp(22px,2vw,28px)!important;line-height:1.22!important;}
+body .submission-description {font-size:16px!important;line-height:1.62!important;}
+@media(max-width:900px){
+  body .review-hero {padding:40px 6vw 48px!important;}
+  body .submissions-section {padding:42px 6vw 0!important;}
+  body .submission {padding:26px 0!important;row-gap:12px!important;}
+}
+@media(max-width:700px){
+  body :where(.card,.card-v6,.dashboard-action,.activity-card,.detail-card,.detail-panel,.admin-management-card,.admin-monitor-card,.admin-form-panel,.module-card,.content-card) {padding:20px!important;}
+  body .modules-page .modules-wrap {padding-top:20px!important;}
+  body .modules-page .modules-hero {padding:26px 22px!important;}
+  body .admin-table-row > div {padding:14px!important;}
+  body .review-hero {padding:34px 22px 40px!important;}
+  body .review-hero .hero-title {font-size:clamp(38px,10vw,54px)!important;letter-spacing:-.035em!important;}
+  body .submissions-section {padding:34px 22px 0!important;}
+}
+
+
+
+/* ADMIN ONLY — correct topbar width */
+body:has(.admin-dashboard-page) .platform-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 12px clamp(24px, 5vw, 76px) !important;
+    box-sizing: border-box !important;
+}
+
+/* Align logo and right-side controls */
+body:has(.admin-dashboard-page) .platform-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+body:has(.admin-dashboard-page) .platform-header-right {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 20px !important;
+}
+
+
