@@ -200,7 +200,7 @@ function h_inst($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
     <section class="inst-hero">
         <div class="inst-eyebrow"><?= h_inst($institutionName) ?></div>
         <h1>Manage cohorts, joining codes &amp; people.</h1>
-        <p style="color:#526777;">Create cohorts, generate unique student joining codes for each cohort, invite faculty facilitators, and assign faculty to cohorts.</p>
+        <p style="color:#526777;">View the cohorts allocated to your institution, generate facilitator access links, invite faculty facilitators, and assign faculty to cohorts.</p>
     </section>
 
     <?php if ($message !== ''): ?>
@@ -228,6 +228,23 @@ function h_inst($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
             <h2 style="margin:8px 0 16px;">Your allocated cohorts</h2>
             <p style="font-size:14px;color:#526777;line-height:1.65;">AIraut Admin creates cohorts, assigns them to your institution, and sets the student capacity and expiry date. You can view those allocations here; cohort creation, capacity and duration controls remain with Admin.</p>
             <p style="font-size:13px;color:#008892;font-weight:700;">Use the next step to generate a facilitator-only access link for an allocated cohort.</p>
+            <?php if (!empty($cohorts)): ?>
+            <ul class="inst-allocated-list" style="list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;">
+                <?php foreach ($cohorts as $ac): ?>
+                    <li style="border:1px solid #dbe6ea;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;">
+                        <strong><?= h_inst($ac['name']) ?></strong>
+                        <span style="color:#526777;"> &middot; <?= h_inst($ac['academic_year']) ?> &middot; <?= h_inst(ucfirst((string) $ac['status'])) ?></span><br>
+                        <span style="color:#526777;font-size:13px;">
+                            Capacity <?= $ac['max_students'] !== null ? (int) $ac['max_students'] : 'not set' ?>
+                            &middot; <?= (int) $ac['learner_count'] ?> enrolled
+                            <?php if (!empty($ac['end_date'])): ?>&middot; Ends <?= h_inst((string) $ac['end_date']) ?><?php endif; ?>
+                        </span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <?php else: ?>
+            <p style="font-size:13px;color:#526777;">No cohorts have been allocated to your institution yet. Contact AIraut Admin.</p>
+            <?php endif; ?>
         </section>
 
         <!-- GENERATE COHORT JOINING CODE -->

@@ -11,8 +11,7 @@ function cohort_detail_escape($value): string
 
 $classId = filter_input(INPUT_GET, 'class_id', FILTER_VALIDATE_INT);
 if (!$classId || $classId < 1) {
-    http_response_code(400);
-    exit('Invalid class ID. Please return to the cohort directory and select a cohort.');
+    airaut_error_page(400, 'Invalid class ID. Please return to the cohort directory and select a cohort.');
 }
 
 // Detect the institution-code column used by this database. Some AIraut
@@ -80,8 +79,7 @@ $cohort = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$cohort) {
-    http_response_code(404);
-    exit('Cohort not found. It may have been removed.');
+    airaut_error_page(404, 'Cohort not found. It may have been removed.');
 }
 
 $students = [];

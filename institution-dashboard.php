@@ -42,8 +42,7 @@ $institution = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$institution) {
-    http_response_code(404);
-    exit('Institution profile not linked to this account.');
+    airaut_error_page(404, 'Institution profile not linked to this account.');
 }
 
 $institutionId = (int) $institution['id'];

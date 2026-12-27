@@ -35,8 +35,7 @@ $faculty = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$faculty) {
-    http_response_code(404);
-    exit('Faculty profile not found.');
+    airaut_error_page(404, 'Faculty profile not found.');
 }
 
 $facultyId = (int) $faculty['id'];

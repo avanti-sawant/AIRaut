@@ -709,4 +709,16 @@ INSERT INTO `progress_records` (`id`, `student_user_id`, `assignment_id`, `compl
   (1, 4, 1, 'submitted'),
   (2, 4, 2, 'in_progress');
 
+-- Faculty and student codes shown in the admin directories
+UPDATE `users` SET `username` = 'FAC-001' WHERE `id` = 3;
+UPDATE `users` SET `username` = 'STU-001' WHERE `id` = 4;
+UPDATE `users` SET `username` = 'STU-002' WHERE `id` = 5;
+
+-- Aarav (4): student and school-verified guardian consent. Ananya (5): own statement only, school not yet verified.
+INSERT INTO `consent_records` (`user_id`, `institution_id`, `consent_type`, `policy_version`, `status`) VALUES
+  (4, 1, 'student_privacy_acknowledgement', 'v2.0-2026', 'granted'),
+  (4, 1, 'guardian_institution_authorization', 'v2.0-2026', 'granted'),
+  (5, 1, 'student_privacy_acknowledgement', 'v2.0-2026', 'granted'),
+  (5, 1, 'guardian_consent_student_reported', 'v2.0-2026', 'granted');
+
 COMMIT;

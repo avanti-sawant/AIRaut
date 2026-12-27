@@ -5,8 +5,7 @@ require_role('admin');
 
 $institutionId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$institutionId || $institutionId < 1) {
-    http_response_code(400);
-    exit('Invalid institution ID. Please return to the institution directory.');
+    airaut_error_page(400, 'Invalid institution ID. Please return to the institution directory.');
 }
 
 $stmt = $conn->prepare('SELECT id, name, institution_type, code, contact_name, contact_email, status, created_at, updated_at FROM institutions WHERE id = ? LIMIT 1');
@@ -15,8 +14,7 @@ $stmt->execute();
 $institution = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 if (!$institution) {
-    http_response_code(404);
-    exit('Institution not found. It may have been removed.');
+    airaut_error_page(404, 'Institution not found. It may have been removed.');
 }
 
 $counts = ['classes' => 0, 'students' => 0, 'programmes' => 0, 'members' => 0];

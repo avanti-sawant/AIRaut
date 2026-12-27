@@ -63,6 +63,57 @@ function full_app_url(string $path = ''): string
     return $scheme . '://' . $host . app_url($path);
 }
 
+/**
+ * Signs the user out when their account is no longer active or has lost its role.
+ * Called from config/database.php, so it runs on every page that uses the database.
+ */
+function end_session_if_account_inactive(mysqli $conn): void
+{
+    if (empty($_SESSION['user_id']) || empty($_SESSION['role'])) {
+        return;
+    }
+    $userId = (int) $_SESSION['user_id'];
+    $role = (string) $_SESSION['role'];
+    $stmt = $conn->prepare(
+        "SELECT u.id FROM users u
+         INNER JOIN user_roles ur ON ur.user_id = u.id
+         INNER JOIN roles r ON r.id = ur.role_id
+         WHERE u.id = ? AND u.status = 'active' AND r.code = ? LIMIT 1"
+    );
+    $stmt->bind_param('is', $userId, $role);
+    $stmt->execute();
+    $active = $stmt->get_result()->fetch_assoc() !== null;
+    $stmt->close();
+    if (!$active) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+}
+
+/** Shows a readable error page with a way back, instead of a line of bare text. */
+function airaut_error_page(int $status, string $message): never
+{
+    http_response_code($status);
+    header('Content-Type: text/html; charset=UTF-8');
+    $titles = [400 => 'Something isn\'t right.', 403 => 'You can\'t open this.', 404 => 'We couldn\'t find that.'];
+    $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+    $role = current_user_role();
+    $back = app_url($role !== null ? role_dashboard_path($role) : 'student-login.html');
+    $label = $role !== null ? 'Go to my dashboard' : 'Go to sign in';
+    $title = $titles[$status] ?? 'Something went wrong.';
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
+        . '<title>' . $h($title) . ' | AIraut</title>'
+        . '<link rel="stylesheet" href="' . $h(app_url('style.css')) . '">'
+        . '<link rel="stylesheet" href="' . $h(app_url('assets/css/airaut-design-system.css')) . '">'
+        . '<link rel="stylesheet" href="' . $h(app_url('assets/css/airaut-experience-v11.css')) . '"></head>'
+        . '<body style="background:#faf9f5;color:#102a43;"><header class="platform-header"><a href="' . $h($back) . '" class="platform-brand">'
+        . '<img src="' . $h(app_url('assets/airaut-logo.png')) . '" alt="AIraut"></a></header>'
+        . '<main style="max-width:600px;margin:50px auto;padding:36px;background:#fffefa;border:1px solid #d9d5cb;border-radius:20px;">'
+        . '<h1 style="margin:0 0 14px;">' . $h($title) . '</h1><p style="line-height:1.6;margin:0 0 24px;">' . $h($message) . '</p>'
+        . '<p><a href="' . $h($back) . '" style="color:#08776f;font-weight:700;">' . $h($label) . ' →</a></p></main></body></html>';
+    exit;
+}
+
 function require_login(): void
 {
     if (empty($_SESSION['user_id']) || empty($_SESSION['role'])) {
@@ -75,8 +126,7 @@ function require_role(string $required_role): void
 {
     require_login();
     if (!hash_equals($required_role, (string) ($_SESSION['role'] ?? ''))) {
-        http_response_code(403);
-        exit('Access denied.');
+        airaut_error_page(403, 'This page is for a different type of account.');
     }
 }
 

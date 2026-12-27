@@ -12,8 +12,7 @@ $submissionId = isset($_GET['submission_id'])
     : (int) ($_POST['submission_id'] ?? 0);
 
 if ($submissionId <= 0) {
-    http_response_code(400);
-    exit('Invalid submission.');
+    airaut_error_page(400, 'Invalid submission.');
 }
 
 /* Verify the logged-in account has the faculty role. */
@@ -31,8 +30,7 @@ $faculty = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$faculty) {
-    http_response_code(403);
-    exit('Faculty role not found for this account.');
+    airaut_error_page(403, 'Faculty role not found for this account.');
 }
 
 /* Load the submission only if this faculty member is assigned to its class. */
@@ -71,8 +69,7 @@ $submission = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$submission) {
-    http_response_code(403);
-    exit('You are not authorized to review this submission.');
+    airaut_error_page(403, 'You are not authorized to review this submission.');
 }
 
 /* Resolve attachment safely via StorageManager (external private storage or fallback). */
@@ -101,8 +98,7 @@ $downloadRequested = isset($_GET['download_file']) && $_GET['download_file'] ===
 
 if ($downloadRequested) {
     if (!$attachment || !is_file($attachment['physical_path'])) {
-        http_response_code(404);
-        exit('Attachment not found.');
+        airaut_error_page(404, 'Attachment not found.');
     }
     $physicalFile = $attachment['physical_path'];
 

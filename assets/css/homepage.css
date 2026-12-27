@@ -310,3 +310,15 @@ h1, h2, p { overflow-wrap: break-word; }
   .platform-role { min-height: 70px; }
   .skill-card { background: linear-gradient(155deg, color-mix(in srgb, var(--skill-bg) 35%, white), #fffdf8 85%); }
 }
+
+/* UI fix: the handwritten note overlaps the hero photo and became unreadable
+   (teal text on a busy image). Give it a paper-coloured sticker background. */
+.scribble-left { background: rgba(251, 249, 243, 0.94); padding: 8px 12px; border-radius: 10px; box-shadow: 0 6px 18px rgba(15, 55, 52, 0.14); }
+
+/* U-11: give text links a comfortable tap area on small screens */
+@media (max-width: 700px) {
+  .footer-links a, .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* U-14: decorative hero shapes stuck out past the right edge and let the page slide sideways */
+main { overflow-x: clip; }

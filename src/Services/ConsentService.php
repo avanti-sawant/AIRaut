@@ -9,6 +9,9 @@ class ConsentService
 {
     public const CONSENT_STUDENT_ACK = 'student_privacy_acknowledgement';
     public const CONSENT_GUARDIAN_AUTH = 'guardian_institution_authorization';
+    // The student's own statement that a guardian agreed. Kept for the record only:
+    // it never satisfies the guardian authorization check.
+    public const CONSENT_GUARDIAN_SELF_REPORTED = 'guardian_consent_student_reported';
     // Retained for backward compatibility with earlier V2 records
     public const CONSENT_LEGACY_STUDENT_DATA = 'student_data_processing';
     public const CURRENT_POLICY_VERSION = 'v2.0-2026';
@@ -203,12 +206,14 @@ class ConsentService
             $this->recordConsent(
                 $studentUserId,
                 $institutionId,
-                self::CONSENT_GUARDIAN_AUTH,
+                self::CONSENT_GUARDIAN_SELF_REPORTED,
                 self::CURRENT_POLICY_VERSION,
                 'granted',
-                ['authorization_method' => 'guardian_cosigned_onboarding']
+                ['authorization_method' => 'student_reported_onboarding']
             );
-        } elseif ($institutionAttestedOnFile) {
+        }
+
+        if ($institutionAttestedOnFile) {
             $this->recordConsent(
                 $studentUserId,
                 $institutionId,

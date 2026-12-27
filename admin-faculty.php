@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $conn->begin_transaction();
                     try {
-                        $stmt = $conn->prepare("INSERT INTO users (full_name, email, username, password_hash, status) VALUES (?, ?, ?, ?, ?)");
+                        $stmt = $conn->prepare("INSERT INTO users (full_name, email, username, password_hash, status, email_verified_at) VALUES (?, ?, ?, ?, ?, NOW())");
                         $stmt->bind_param('sssss', $name, $email, $facultyCode, $passwordHash, $status);
                         $stmt->execute();
                         $userId = (int) $stmt->insert_id;
@@ -704,7 +704,7 @@ if (isset($_GET['view'])) {
                                 <small>
                                     Faculty ID ·
                                     <?= htmlspecialchars(
-                                        $faculty['faculty_code']
+                                        $faculty['faculty_code'] ?? 'Not set'
                                     ) ?>
                                 </small>
 

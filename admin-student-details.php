@@ -12,8 +12,7 @@ function h($value): string {
 $studentId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if (!$studentId || $studentId < 1) {
-    http_response_code(400);
-    exit('Invalid student ID.');
+    airaut_error_page(400, 'Invalid student ID.');
 }
 
 $stmt = $conn->prepare("
@@ -48,8 +47,7 @@ $student = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$student) {
-    http_response_code(404);
-    exit('Student not found.');
+    airaut_error_page(404, 'Student not found.');
 }
 
 $status = (

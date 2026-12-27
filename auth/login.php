@@ -16,7 +16,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 require_csrf_token();
 
 if (!ImageCaptcha::verify('login', (string)($_POST['captcha_code'] ?? ''))) {
-    login_redirect('student-login.html?error=captcha&role=' . rawurlencode((string)($_POST['role'] ?? 'student')));
+    login_redirect('student-login.html?error=captcha&role=' . rawurlencode((string)($_POST['role'] ?? 'student'))
+        . '&email=' . rawurlencode(trim((string)($_POST['email'] ?? ''))));
 }
 
 $email = strtolower(trim((string) ($_POST['email'] ?? '')));
@@ -34,7 +35,7 @@ if ($email === '' || $password === '' || !filter_var($email, FILTER_VALIDATE_EMA
 
 $limiter = new RateLimiter($conn);
 if ($limiter->isBlocked($email, $ip, 'login', 5, 15)) {
-    login_redirect('student-login.html?error=rate_limited&role=' . rawurlencode($requestedRole));
+    login_redirect('student-login.html?error=rate_limited&role=' . rawurlencode($requestedRole) . '&email=' . rawurlencode($email));
 }
 
 $authService = new AuthService($conn);

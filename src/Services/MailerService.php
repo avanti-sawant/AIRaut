@@ -56,7 +56,7 @@ class MailerService
         }
 
         $boundary = 'airaut_' . bin2hex(random_bytes(8));
-        $plain = $textBody !== '' ? $textBody : strip_tags($htmlBody);
+        $plain = $textBody !== '' ? $textBody : self::htmlToText($htmlBody);
         $msgDomain = parse_url((string) airaut_config('app_url', 'http://localhost'), PHP_URL_HOST) ?: 'airaut.local';
 
         $headers = [
@@ -84,6 +84,15 @@ class MailerService
             error_log('AIraut MailerService [local]: native mail() delivery returned false.');
         }
         return $sent;
+    }
+
+    /** Plain-text version of an email: keeps link addresses and paragraph breaks. */
+    private static function htmlToText(string $html): string
+    {
+        $text = (string) preg_replace('/<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)<\/a>/is', '$2: $1', $html);
+        $text = (string) preg_replace('/<br\s*\/?>|<\/(p|div|li|h[1-6])>/i', "\n\n", $text);
+        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return trim((string) preg_replace("/\n{3,}/", "\n\n", $text)) . "\n";
     }
 
     private static function sendViaSmtp(string $fromAddress, string $toEmail, string $rawMessage): bool

@@ -24,8 +24,7 @@ $institution = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$institution) {
-    http_response_code(404);
-    exit('Institution profile not linked to this account.');
+    airaut_error_page(404, 'Institution profile not linked to this account.');
 }
 
 $institutionId = (int) $institution['id'];
@@ -510,7 +509,7 @@ $institutionName = $institution['name'] ?? 'Your Institution';
 
             grid-template-columns:
                 80px
-                minmax(350px, 1.5fr)
+                minmax(240px, 1.5fr)
                 180px
                 160px
                 180px

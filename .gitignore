@@ -1,0 +1,28 @@
+# Secrets and local configuration - never commit real credentials
+.env
+.env.*
+!.env.example
+config/production.php
+
+# Uploaded student work (kept outside the web root in production)
+uploads/*
+!uploads/submissions/
+uploads/submissions/*
+!uploads/submissions/.htaccess
+
+# Local logs, backups and test output
+*.log
+*.bak
+*.backup
+*.old
+*.orig
+
+# Generated reports
+AIRaut_Defect_Report.xlsx
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

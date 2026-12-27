@@ -89,6 +89,7 @@
         .hero {
             padding: 55px 0 115px;
             max-width: 900px;
+            display: block; /* v8 made .hero a flex row, squeezing the intro paragraph on mobile */
         }
 
         .eyebrow {
@@ -345,7 +346,9 @@
                 gap: 18px;
             }
         }
-    </style>
+            /* U-11: tap targets on small screens */
+        @media (max-width: 700px) { footer a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
     <link rel="stylesheet" href="assets/css/airaut-experience-v8.css">
   <link rel="stylesheet" href="assets/css/airaut-experience-v9.css">
 </head>

@@ -62,7 +62,15 @@
         .login-footer strong { color: #102a43; }
         @media (max-width: 1000px) { .role-grid { grid-template-columns: repeat(2, 1fr); } .login-panel { grid-template-columns: 1fr; } .login-panel-context { border-left: none; border-top: 1px solid #dedbd2; } }
         @media (max-width: 700px) { .login-header { padding: 25px 24px; } .role-entry { padding: 80px 24px 90px; } .role-entry h1 { font-size: clamp(48px, 14vw, 72px); letter-spacing: -3px; } .role-grid { grid-template-columns: 1fr; } .login-panel-main, .login-panel-context { padding: 30px; } }
-    </style>
+        /* UI fixes: pathway cards are <button>s, which vertically centre their content, so cards whose
+           description wraps to two lines sat higher than the selected one. Also keep text clear of the arrow,
+           and remove the stray padding that left a white strip beside the login panel. */
+        body .role-option { display: flex !important; flex-direction: column; align-items: flex-start; justify-content: flex-start !important; }
+        body .role-option p { padding-right: 34px; }
+        body .login-panel { padding: 0 !important; }
+            /* U-11: tap targets on small screens */
+        @media (max-width: 700px) { .field-link, .student-register-box a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
     <link rel="stylesheet" href="assets/css/airaut-experience-v8.css">
     <link rel="stylesheet" href="assets/css/airaut-experience-v9.css">
 </head>
@@ -87,7 +95,7 @@
             </div>
 
             <div class="role-grid">
-                <button type="button" class="role-option active" data-role="student"
+                <button type="button" class="role-option active" data-role="student" aria-pressed="true"
                     data-title="Your readiness journey starts here."
                     data-eyebrow="STUDENT PATHWAY"
                     data-description="Sign in or create your student account, then enter your cohort joining code to unlock your modules.">
@@ -97,7 +105,7 @@
                     <span class="role-option-arrow">→</span>
                 </button>
 
-                <button type="button" class="role-option" data-role="faculty"
+                <button type="button" class="role-option" data-role="faculty" aria-pressed="false"
                     data-title="Support learning through evidence."
                     data-eyebrow="FACULTY PATHWAY"
                     data-description="Facilitate cohorts, share cohort joining codes with students, and review student work.">
@@ -107,7 +115,7 @@
                     <span class="role-option-arrow">→</span>
                 </button>
 
-                <button type="button" class="role-option" data-role="institution"
+                <button type="button" class="role-option" data-role="institution" aria-pressed="false"
                     data-title="See readiness across your institution."
                     data-eyebrow="INSTITUTION PATHWAY"
                     data-description="Create cohorts, issue cohort joining codes, invite faculty, and track readiness across your institution.">
@@ -117,7 +125,7 @@
                     <span class="role-option-arrow">→</span>
                 </button>
 
-                <button type="button" class="role-option" data-role="admin"
+                <button type="button" class="role-option" data-role="admin" aria-pressed="false"
                     data-title="Manage the AIraut system."
                     data-eyebrow="ADMIN PATHWAY"
                     data-description="Manage institutions, cohorts, programmes, users and system reporting.">
@@ -180,6 +188,8 @@
                     </button>
                 </form>
 
+                <p style="margin:16px 0 0;"><a class="field-link" href="resend-verification.php">Resend verification link</a></p>
+
                 <div id="studentRegisterBox" class="student-register-box">
                     <a id="createAccountLink" href="register.php?role=student">Create account →</a>
                 </div>
@@ -222,8 +232,9 @@
 
     function activateRole(option) {
         if (!option) return;
-        roleOptions.forEach(item => item.classList.remove('active'));
+        roleOptions.forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed', 'false'); });
         option.classList.add('active');
+        option.setAttribute('aria-pressed', 'true');
 
         const role = option.getAttribute('data-role');
         if (selectedRole) selectedRole.value = role;
@@ -283,6 +294,9 @@
     if (error && loginError && errorMessages[error]) {
         loginError.textContent = errorMessages[error];
         loginError.style.display = 'block';
+        loginError.scrollIntoView({ block: 'center' });
+        const retryField = document.getElementById(loginEmailInput && loginEmailInput.value ? 'login-password' : 'login-email');
+        if (retryField) retryField.focus({ preventScroll: true });
     }
 
     fetch('auth/login-config.php', {

@@ -13,8 +13,7 @@ $assignmentId = isset($_GET['assignment_id'])
     : 0;
 
 if ($assignmentId <= 0) {
-    http_response_code(400);
-    exit('Invalid assignment. Please open it from your Activities page.');
+    airaut_error_page(400, 'Invalid assignment. Please open it from your Activities page.');
 }
 
 /* Find an assignment available to this student */
@@ -59,8 +58,7 @@ $activity = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$activity) {
-    http_response_code(404);
-    exit('This assignment is not available to your active class.');
+    airaut_error_page(404, 'This assignment is not available to your active class.');
 }
 
 $assignmentId = (int) $activity['assignment_id'];
@@ -102,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'grant
         $consentService->recordConsent(
             (int) $userId,
             null,
-            ConsentService::CONSENT_STUDENT_DATA,
+            ConsentService::CONSENT_STUDENT_ACK,
             ConsentService::CURRENT_POLICY_VERSION,
             'granted'
         );
@@ -111,6 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'grant
     }
 }
 $hasStudentConsent = $consentService->hasActiveConsent((int) $userId);
+$consentSummary = $consentService->getStudentConsentSummary((int) $userId);
 
 /* Page state */
 $canResubmit = !empty($existingSubmission) && (($existingSubmission['faculty_decision'] ?? '') === 'needs_revision' || ($existingSubmission['status'] ?? '') === 'needs_revision');
@@ -938,7 +937,7 @@ $errorCode = $_GET['error'] ?? '';
 
                         <?= $submitted
                             ? 'SUBMITTED'
-                            : 'READY TO SUBMIT'
+                            : ($hasStudentConsent ? 'READY TO SUBMIT' : 'CONSENT NEEDED')
                         ?>
 
                     </div>
@@ -1007,6 +1006,12 @@ $errorCode = $_GET['error'] ?? '';
 
                 <?php elseif (!$hasStudentConsent): ?>
                     <div class="submission-form">
+                        <?php if (!empty($consentSummary['student_acknowledged']) && empty($consentSummary['guardian_authorized'])): ?>
+                        <div class="submission-error" style="margin:0 0 22px;">
+                            <strong>Your acknowledgement is recorded. Waiting for parent/guardian authorization.</strong><br>
+                            Your school must confirm that your parent/guardian authorization is on file before you can submit work. Please ask your institution representative to verify it, then come back to this page.
+                        </div>
+                        <?php else: ?>
                         <div class="submission-error" style="margin:0 0 22px;">
                             <strong>Student Privacy &amp; Data Processing Consent Required (Policy <?= htmlspecialchars(ConsentService::CURRENT_POLICY_VERSION, ENT_QUOTES, 'UTF-8') ?>)</strong><br>
                             Before submitting reflections or uploading activity files, please confirm that you (and your parent/guardian or institution, where applicable) consent to AIraut processing your coursework for educational feedback and progress tracking.
@@ -1022,6 +1027,7 @@ $errorCode = $_GET['error'] ?? '';
                                 <button type="submit" class="submit-button">Record Consent &amp; Continue →</button>
                             </div>
                         </form>
+                        <?php endif; ?>
                     </div>
                 <?php else: ?>
 

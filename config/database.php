@@ -24,8 +24,14 @@ if ($host === '' || $dbname === '' || $username === '') {
 try {
     $conn = new mysqli($host, $username, $password, $dbname);
     $conn->set_charset('utf8mb4');
+    // Token/code expiry times are written in UTC (gmdate), so NOW() must be UTC too.
+    $conn->query("SET time_zone = '+00:00'");
 } catch (mysqli_sql_exception $e) {
     error_log('AIraut database connection failed: ' . $e->getMessage());
     http_response_code(500);
     exit('Service temporarily unavailable.');
+}
+
+if (function_exists('end_session_if_account_inactive')) {
+    end_session_if_account_inactive($conn);
 }

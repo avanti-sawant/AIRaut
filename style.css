@@ -25,7 +25,8 @@ body {
 ========================================================= */
 
 header {
-    position: absolute;
+    /* U-16: was absolute, which hid the first line of text on many pages */
+    position: relative;
     top: 0;
     left: 0;
     width: 100%;

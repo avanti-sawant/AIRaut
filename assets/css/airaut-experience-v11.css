@@ -413,3 +413,72 @@ body:has(.admin-dashboard-page) .platform-header-right {
 }
 
 
+/* =========================================================
+   UI DEFECT FIXES (Dec 2026)
+   ========================================================= */
+
+/* U-01: portal header spans the full viewport on every page
+   (style.css set width:min(1280px,100% - 96px), leaving a gap on the right) */
+body .platform-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 12px clamp(24px, 5vw, 76px) !important;
+    box-sizing: border-box !important;
+}
+
+/* U-06: student dashboard journey steps. The markup has two decorative
+   connector elements between the three cards; as grid children they pushed
+   the cards into the wrong cells. Hide them in the grid layout. */
+body .journey-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+}
+body .journey-steps > .journey-connector { display: none !important; }
+@media (max-width: 800px) {
+    body .journey-steps { grid-template-columns: 1fr !important; }
+}
+body .journey-step { justify-content: flex-start !important; gap: 10px; }
+body .journey-step .journey-status { margin-top: auto; align-self: flex-start; }
+
+
+/* U-08: faculty review header logo was 150px wide, making the absolute header
+   ~117px tall and crowding the page hero. Match the other portal pages. */
+body .review-brand img { width: 104px !important; height: auto !important; }
+body .review-page { padding-top: 28px; }
+
+/* U-09: Student join requests page used a stripped-down style. Align it with
+   the portal design system (spacing under the absolute header, serif heading,
+   rounded cards, pill buttons). */
+body .req-wrap { max-width: 1100px; margin: 0 auto !important; padding: 48px clamp(20px, 5vw, 48px) 72px !important; }
+body .req-wrap h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: #15334d; margin: 6px 0 14px; }
+body .req-wrap > p { max-width: 62ch; line-height: 1.6; }
+body .req-wrap .req-card { border-radius: 22px; border-color: #e4e1d6; padding: 24px 26px; margin: 18px 0; box-shadow: 0 10px 30px rgba(21, 51, 77, 0.06); }
+body .req-wrap .req-card h2 { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 600; color: #15334d; margin: 0 0 8px; }
+body .req-wrap .req-card p { margin: 6px 0; line-height: 1.55; color: #31506b; }
+body .req-wrap .req-actions { margin-top: 18px; }
+body .req-wrap .req-actions button { font-family: "DM Sans", Arial, sans-serif; font-size: 15px; min-height: 44px; padding: 11px 22px; }
+body .req-wrap .notice, body .req-wrap .err { border-radius: 12px; }
+body .req-wrap .platform-eyebrow { color: #08776f; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; }
+
+/* U-12: admin management cards centred their content vertically, so a card with a
+   one-line description sat lower than its neighbour with a two-line one. */
+body .admin-management-card { align-items: start !important; }
+body .admin-management-card .admin-card-content { align-self: start; }
+
+/* U-11: comfortable tap targets for text links on small screens */
+@media (max-width: 700px) {
+    body header a, body footer a, body nav a,
+    body a.back, body a.view, body a.review-back, body a.footer-link, body .card-bottom a,
+    body p > a:only-child {
+        display: inline-flex; align-items: center; min-height: 44px;
+    }
+}
+
+/* U-01 (pages whose header has no class): same full-width treatment */
+body > header:not([class]) { width: 100% !important; max-width: 100% !important; margin: 0 !important; box-sizing: border-box !important; }
+
+/* U-15: the student join form had lost its side padding and width, so fields touched the card edge */
+body main.join-wrap { width: calc(100% - 32px) !important; max-width: 820px !important; margin: 44px auto !important; padding: clamp(22px, 4vw, 38px) !important; box-sizing: border-box !important; }

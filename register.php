@@ -59,7 +59,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $res = $authService->registerStudentLocal($fullNameVal, $emailVal, $password);
                 $limiter->record($emailVal, $ip, 'self_register', true);
                 $submittedRole = 'student';
-                $successMessage = 'Account created. Sign in and enter your cohort joining code to submit your enrollment request for facilitator approval.';
+                if ($res['verification_required']) {
+                    $verifyLink = full_app_url('verify-email.php?token=' . urlencode($res['verification_token']));
+                    $emailBody = '<p>Welcome to <strong>AIraut</strong>!</p>'
+                        . '<p>Please verify your email address to activate your account:</p>'
+                        . '<p><a href="' . htmlspecialchars($verifyLink, ENT_QUOTES, 'UTF-8') . '">Verify my email address</a> (valid for 24 hours).</p>';
+                    $sent = MailerService::send($res['email'], 'Verify your AIraut account', $emailBody);
+                    $successMessage = $sent
+                        ? 'Account created. Check ' . $res['email'] . ' for a verification link and open it before signing in. You can then enter your cohort joining code.'
+                        : 'Account created, but we could not send your verification email. Use "Resend verification link" on the sign-in page to try again.';
+                } else {
+                    $successMessage = 'Account created. Sign in and enter your cohort joining code to submit your enrollment request for facilitator approval.';
+                }
             } elseif ($role === 'faculty') {
                 $res = $authService->registerFacilitatorLocal($fullNameVal, $emailVal, $password, $institutionIdVal);
                 $limiter->record($emailVal, $ip, 'self_register', true);

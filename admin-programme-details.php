@@ -20,8 +20,7 @@ $programmeId = filter_input(
 );
 
 if (!$programmeId || $programmeId < 1) {
-    http_response_code(400);
-    exit('Invalid programme ID. Please return to the programme directory.');
+    airaut_error_page(400, 'Invalid programme ID. Please return to the programme directory.');
 }
 
 $sql = "
@@ -65,8 +64,7 @@ $programme = $result->fetch_assoc();
 $stmt->close();
 
 if (!$programme) {
-    http_response_code(404);
-    exit('Programme not found.');
+    airaut_error_page(404, 'Programme not found.');
 }
 ?>
 <!DOCTYPE html>

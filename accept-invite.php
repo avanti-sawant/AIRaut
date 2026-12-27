@@ -177,7 +177,7 @@ $googleEnabled = trim((string) airaut_config('google_client_id', '')) !== ''
                             <input type="checkbox" id="guardian_cosigned" name="guardian_cosigned" value="1" <?= !empty($_POST['guardian_cosigned']) ? 'checked' : '' ?> required>
                             <span>
                                 <strong>2. Parent / Guardian Authorization (Required for Learners Under 18):</strong>
-                                My parent or legal guardian has reviewed this invitation with me and authorizes AIraut and <?= htmlspecialchars((string) $invitation['institution_name'], ENT_QUOTES, 'UTF-8') ?> to process my coursework and learning records under Policy <?= htmlspecialchars(ConsentService::CURRENT_POLICY_VERSION, ENT_QUOTES, 'UTF-8') ?>.
+                                My parent or legal guardian has reviewed this invitation with me and authorizes AIraut and <?= htmlspecialchars((string) $invitation['institution_name'], ENT_QUOTES, 'UTF-8') ?> to process my coursework and learning records under Policy <?= htmlspecialchars(ConsentService::CURRENT_POLICY_VERSION, ENT_QUOTES, 'UTF-8') ?>. Your institution must also confirm this before you can submit work.
                             </span>
                         </label>
                     </div>

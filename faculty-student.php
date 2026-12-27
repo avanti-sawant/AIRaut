@@ -8,8 +8,7 @@ $userId = (int) current_user_id();
 $studentId = isset($_GET['student_id']) ? (int) $_GET['student_id'] : 0;
 
 if ($studentId <= 0) {
-    http_response_code(400);
-    exit('Invalid student.');
+    airaut_error_page(400, 'Invalid student.');
 }
 
 /*
@@ -59,8 +58,7 @@ $student = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$student) {
-    http_response_code(403);
-    exit('You are not authorized to view this student, or the student is not enrolled in your active class.');
+    airaut_error_page(403, 'You are not authorized to view this student, or the student is not enrolled in your active class.');
 }
 
 $classId = (int) $student['class_id'];

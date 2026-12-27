@@ -7,8 +7,7 @@ require_role('student');
 // Block direct POST submissions from students without an active institution cohort enrollment
 $userId = (int) current_user_id();
 if ($userId <= 0 || !student_has_active_enrollment($conn, $userId)) {
-    http_response_code(403);
-    exit('Active cohort enrollment is required before submitting work.');
+    airaut_error_page(403, 'Active cohort enrollment is required before submitting work.');
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -23,16 +22,14 @@ $userId = (int) current_user_id();
 
 $consentService = new ConsentService($conn);
 if (!$consentService->hasActiveConsent($userId)) {
-    http_response_code(403);
-    exit('Privacy consent acknowledgement is required before submitting work.');
+    airaut_error_page(403, 'Privacy consent acknowledgement is required before submitting work.');
 }
 
 $assignmentId = isset($_POST['assignment_id']) ? (int) $_POST['assignment_id'] : 0;
 $response = trim((string) ($_POST['response'] ?? ''));
 
 if ($assignmentId <= 0 || $response === '') {
-    http_response_code(400);
-    exit('Assignment and reflection are required.');
+    airaut_error_page(400, 'Assignment and reflection are required.');
 }
 
 $sql = "
@@ -61,8 +58,7 @@ $assignment = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
 if (!$assignment) {
-    http_response_code(403);
-    exit('This assignment is not available to you.');
+    airaut_error_page(403, 'This assignment is not available to you.');
 }
 
 $stmt = $conn->prepare("
@@ -97,8 +93,7 @@ if ($hasFile) {
         $fileReference = $storedFile['file_reference'];
         $uploadedPath = $storedFile['physical_path'];
     } catch (InvalidArgumentException $validationError) {
-        http_response_code(400);
-        exit($validationError->getMessage());
+        airaut_error_page(400, $validationError->getMessage());
     } catch (Throwable $storageError) {
         error_log('AIraut upload storage error: ' . $storageError->getMessage());
         http_response_code(500);

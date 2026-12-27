@@ -149,6 +149,7 @@ class AuthService
                 'email' => $email,
                 'full_name' => $fullName,
                 'verification_token' => $rawVerifyToken,
+                'verification_required' => $smtpConfigured,
             ];
         } catch (Throwable $e) {
             $this->conn->rollback();
@@ -772,7 +773,7 @@ class AuthService
                     "INSERT INTO users (full_name, email, google_sub, auth_provider, status, email_verified_at, last_login_at)
                      VALUES (?, ?, ?, 'google', 'active', NOW(), NOW())"
                 );
-                $ins->bind_param('ssss', $displayName, $googleEmail, $googleSub);
+                $ins->bind_param('sss', $displayName, $googleEmail, $googleSub);
                 $ins->execute();
                 $userId = (int) $ins->insert_id;
                 $ins->close();

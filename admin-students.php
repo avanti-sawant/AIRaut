@@ -96,8 +96,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             // Create the user account.
                             $stmt = $conn->prepare(
                                 "INSERT INTO users
-                                    (full_name, email, username, password_hash, status)
-                                 VALUES (?, ?, ?, ?, ?)"
+                                    (full_name, email, username, password_hash, status, email_verified_at)
+                                 VALUES (?, ?, ?, ?, ?, NOW())"
                             );
                             $stmt->bind_param(
                                 'sssss',
@@ -768,7 +768,7 @@ if ($result) {
                             <div>
 
                                 <?= htmlspecialchars(
-                                    $student['institution_name']
+                                    $student['institution_name'] ?? 'Not assigned'
                                 ) ?>
 
                             </div>
@@ -777,7 +777,7 @@ if ($result) {
                             <div>
 
                                 <?= htmlspecialchars(
-                                    $student['cohort_name']
+                                    $student['cohort_name'] ?? 'Not assigned'
                                 ) ?>
 
                             </div>

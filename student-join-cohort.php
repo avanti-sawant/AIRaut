@@ -171,7 +171,7 @@ function h_join($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
                     <input type="checkbox" id="guardian_cosigned" name="guardian_cosigned" value="1" <?= !empty($_POST['guardian_cosigned']) ? 'checked' : '' ?> required>
                     <span>
                         <strong>2. Parent / Guardian Authorization (Required for Learners Under 18):</strong>
-                        My parent or legal guardian has reviewed this notice with me and authorizes AIraut and my institution to process my coursework and learning records under Policy <?= h_join(ConsentService::CURRENT_POLICY_VERSION) ?>.
+                        My parent or legal guardian has reviewed this notice with me and authorizes AIraut and my institution to process my coursework and learning records under Policy <?= h_join(ConsentService::CURRENT_POLICY_VERSION) ?>. Your institution must also confirm this before you can submit work.
                     </span>
                 </label>
             </div>
