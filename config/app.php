@@ -48,7 +48,14 @@ if (!function_exists('airaut_config')) {
         static $fileConfig = null;
         if ($fileConfig === null) {
             $prodFile = __DIR__ . '/production.php';
-            $loaded = (is_file($prodFile) && is_readable($prodFile)) ? require $prodFile : [];
+            // Discard stray output (such as a blank line before <?php in production.php):
+            // it would be sent ahead of images and JSON and corrupt them.
+            ob_start();
+            try {
+                $loaded = (is_file($prodFile) && is_readable($prodFile)) ? require $prodFile : [];
+            } finally {
+                ob_end_clean();
+            }
             $fileConfig = is_array($loaded) ? $loaded : [];
         }
 
