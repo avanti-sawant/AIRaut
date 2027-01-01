@@ -118,17 +118,14 @@ try {
         $requestedRole
     );
     establish_authenticated_session($user);
-if (($user['role'] ?? '') === 'student' && !empty($_SESSION['pending_student_join_code'])) {
-    header('Location: ' . app_url('student-join-cohort.php?code=' . rawurlencode((string)$_SESSION['pending_student_join_code'])), true, 303);
-    exit;
-}
 if (($user['role'] ?? '') === 'faculty' && !empty($_SESSION['pending_faculty_join_code'])) {
     header('Location: ' . app_url('faculty-join-cohort.php?code=' . rawurlencode((string)$_SESSION['pending_faculty_join_code'])), true, 303);
     exit;
 }
 
     if ($user['role'] === 'student' && !student_has_active_enrollment($conn, (int) $user['id'])) {
-        header('Location: ' . app_url('student-join-cohort.php?welcome=1'), true, 303);
+        $pendingCode = (string) ($_SESSION['pending_student_join_code'] ?? '');
+        header('Location: ' . app_url('student-join-cohort.php' . ($pendingCode !== '' ? '?code=' . rawurlencode($pendingCode) : '?welcome=1')), true, 303);
         exit;
     }
 

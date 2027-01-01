@@ -19,9 +19,21 @@ class CohortCodeService
         $this->consent = new ConsentService($conn);
     }
 
+    /**
+     * Turns what people type or paste into AIR-XXXX-XXXX: any case, missing or
+     * unusual dashes, spaces, no "AIR" prefix, or the whole join link.
+     */
     public static function normalizeCode(string $raw): string
     {
-        return strtoupper(preg_replace('/\s+/', '', trim($raw)));
+        $raw = trim($raw);
+        if (preg_match('/[?&]code=([^&#\s]+)/i', $raw, $m)) {
+            $raw = rawurldecode($m[1]);
+        }
+        $letters = strtoupper((string) preg_replace('/[^A-Za-z0-9]+/', '', $raw));
+        if (preg_match('/^(?:AIR)?([A-Z0-9]{4})([A-Z0-9]{4})$/', $letters, $m)) {
+            return 'AIR-' . $m[1] . '-' . $m[2];
+        }
+        return strtoupper((string) preg_replace('/\s+/', '', $raw));
     }
 
     private function generateUniqueCodeString(): string
@@ -391,7 +403,7 @@ class CohortCodeService
     {
         $code = self::normalizeCode($rawCode);
         $phone = trim($phone);
-        if (!preg_match('/^AIR-[A-Z0-9]{4}-[A-Z0-9]{4}$/', $code)) throw new InvalidArgumentException('Enter a valid cohort joining code.');
+        if (!preg_match('/^AIR-[A-Z0-9]{4}-[A-Z0-9]{4}$/', $code)) throw new InvalidArgumentException('That joining code is not complete. It should look like AIR-7K9M-2P4X. Copy it again from your facilitator, or paste the whole link.');
         if ($phone === '' || mb_strlen($phone) > 40) throw new InvalidArgumentException('Enter a valid contact number.');
         $stmt = $this->conn->prepare("SELECT u.full_name,u.email,u.status,u.email_verified_at FROM users u INNER JOIN user_roles ur ON ur.user_id=u.id INNER JOIN roles r ON r.id=ur.role_id AND r.code='student' WHERE u.id=? LIMIT 1");
         $stmt->bind_param('i',$studentUserId); $stmt->execute(); $student=$stmt->get_result()->fetch_assoc(); $stmt->close();

@@ -51,16 +51,14 @@ $limiter->record($email, $ip, 'login', true);
 $user = $result['user'];
 establish_authenticated_session($user);
 
-if ($user['role'] === 'student' && !empty($_SESSION['pending_student_join_code'])) {
-    login_redirect('student-join-cohort.php?code=' . rawurlencode((string)$_SESSION['pending_student_join_code']));
-}
-
 if ($user['role'] === 'faculty' && !empty($_SESSION['pending_faculty_join_code'])) {
     login_redirect('faculty-join-cohort.php?code=' . rawurlencode((string)$_SESSION['pending_faculty_join_code']));
 }
 
+// A join link opened before signing in only matters to students who have no cohort yet.
 if ($user['role'] === 'student' && !student_has_active_enrollment($conn, (int) $user['id'])) {
-    login_redirect('student-join-cohort.php');
+    $pendingCode = (string) ($_SESSION['pending_student_join_code'] ?? '');
+    login_redirect('student-join-cohort.php' . ($pendingCode !== '' ? '?code=' . rawurlencode($pendingCode) : ''));
 }
 
 login_redirect(role_dashboard_path((string) $user['role']));

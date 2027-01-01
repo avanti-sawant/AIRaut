@@ -396,9 +396,9 @@ function h_inst($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
                     <tr>
                         <td><strong><?= h_inst($c['name']) ?></strong><?php if (!empty($c['cohort_label'])): ?><br><small style="color:#66809a;"><?= h_inst($c['cohort_label']) ?></small><?php endif; ?></td>
                         <td><?= h_inst($c['programme_name'] ?: '—') ?></td>
-                        <td><?= h_inst($c['academic_year'] ?: '—') ?></td>
+                        <td style="white-space:nowrap;"><?= h_inst($c['academic_year'] ?: '—') ?></td>
                         <td><?= (int)$c['learner_count'] ?> / <?= $c['max_students'] !== null ? (int)$c['max_students'] : '—' ?></td>
-                        <td><?= h_inst($c['start_date'] ?: '—') ?> – <?= h_inst($c['end_date'] ?: '—') ?></td>
+                        <td><span style="white-space:nowrap;"><?= h_inst($c['start_date'] ?: '—') ?></span> – <span style="white-space:nowrap;"><?= h_inst($c['end_date'] ?: '—') ?></span></td>
                         <td><?= (int) $c['faculty_count'] ?></td>
                         <td><?= (int) $c['progress'] ?>%</td>
                         <td><?= h_inst(ucfirst((string) $c['status'])) ?></td>

@@ -73,6 +73,23 @@ $stmt->execute();
 $activeEnrollments = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
+// Requests still waiting, and the latest one that was turned down
+$stmt = $conn->prepare(
+    "SELECT r.status, r.updated_at, c.name AS class_name, i.name AS institution_name
+     FROM cohort_join_requests r
+     INNER JOIN classes c ON c.id = r.class_id
+     INNER JOIN institutions i ON i.id = r.institution_id
+     WHERE r.student_user_id = ? AND r.status IN ('pending', 'rejected')
+     ORDER BY r.updated_at DESC, r.id DESC"
+);
+$stmt->bind_param('i', $userId);
+$stmt->execute();
+$joinRequests = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
+$pendingRequests = array_values(array_filter($joinRequests, static fn(array $r): bool => $r['status'] === 'pending'));
+$rejectedRequest = ($pendingRequests === [] && $joinRequests !== [] && $activeEnrollments === []) ? $joinRequests[0] : null;
+$isWaiting = $pendingRequests !== [] && $activeEnrollments === [];
+
 $isWelcome = isset($_GET['welcome']) && $_GET['welcome'] === '1';
 function h_join($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_QUOTES, 'UTF-8'); }
 ?>
@@ -123,9 +140,11 @@ function h_join($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
 
 <main class="join-wrap">
     <div class="join-eyebrow">COHORT ONBOARDING</div>
-    <h1>Enter your cohort joining code.</h1>
+    <h1><?= $isWaiting ? 'Waiting for approval.' : 'Enter your cohort joining code.' ?></h1>
     <p class="join-sub">
-        <?php if ($isWelcome): ?>
+        <?php if ($isWaiting): ?>
+            Your request has been sent. You don't need to send it again. Your dashboard opens the next time you sign in after your facilitator approves it.
+        <?php elseif ($isWelcome): ?>
             Your student account is ready. Use the cohort link shared by your assigned faculty facilitator to request access. Your enrollment begins only after faculty approval.
         <?php else: ?>
             Enter the cohort joining code shared by your assigned faculty facilitator (for example, <strong>AIR-7K9M-2P4X</strong>). Faculty approval is required before enrollment.
@@ -143,12 +162,27 @@ function h_join($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
         <div class="join-error"><?= h_join($error) ?></div>
     <?php endif; ?>
 
+    <?php foreach ($pendingRequests as $req): ?>
+        <div class="enrolled-card" style="margin:0 0 18px;">
+            <strong><?= h_join($req['class_name']) ?></strong> · Waiting for approval<br>
+            <small style="color:#526777;"><?= h_join($req['institution_name']) ?> · Sent <?= h_join(date('j M Y', (int) strtotime((string) $req['updated_at']))) ?>. If this takes more than a few days, contact your facilitator.</small>
+        </div>
+    <?php endforeach; ?>
+
+    <?php if ($rejectedRequest !== null): ?>
+        <div class="join-error">Your request to join <strong><?= h_join($rejectedRequest['class_name']) ?></strong> was not approved. Contact your facilitator, or enter a code below to ask again.</div>
+    <?php endif; ?>
+
+    <?php if ($isWaiting): ?>
+    <details<?= ($error !== '' || $codeInputVal !== '') ? ' open' : '' ?>>
+        <summary style="cursor:pointer;font-weight:700;padding:12px 0;">Join a different cohort</summary>
+    <?php endif; ?>
     <form method="POST" action="student-join-cohort.php" autocomplete="off">
         <input type="hidden" name="csrf_token" value="<?= h_join(csrf_token()) ?>">
 
         <div class="join-field">
             <label for="joining_code">Faculty-shared Cohort Joining Code</label>
-            <input type="text" id="joining_code" name="joining_code" class="code-input" maxlength="16" placeholder="AIR-XXXX-XXXX" value="<?= h_join($codeInputVal) ?>" required>
+            <input type="text" id="joining_code" name="joining_code" class="code-input" maxlength="300" placeholder="AIR-XXXX-XXXX" value="<?= h_join($codeInputVal) ?>" required>
         </div>
 
         <div class="join-field">
@@ -188,6 +222,9 @@ function h_join($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_Q
 
         <button type="submit" class="join-btn">Submit Join Request →</button>
     </form>
+    <?php if ($isWaiting): ?>
+    </details>
+    <?php endif; ?>
 
     <?php if (!empty($activeEnrollments)): ?>
         <section style="margin-top:36px;padding-top:24px;border-top:1px solid #dedbd2;">

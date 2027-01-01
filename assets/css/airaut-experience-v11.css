@@ -482,3 +482,34 @@ body > header:not([class]) { width: 100% !important; max-width: 100% !important;
 
 /* U-15: the student join form had lost its side padding and width, so fields touched the card edge */
 body main.join-wrap { width: calc(100% - 32px) !important; max-width: 820px !important; margin: 44px auto !important; padding: clamp(22px, 4vw, 38px) !important; box-sizing: border-box !important; }
+
+/* Admin layout: tick boxes were stretched like text fields and drifted from their labels */
+body input[type="checkbox"], body input[type="radio"] { width: 18px !important; height: 18px !important; min-height: 0 !important; padding: 0 !important; margin: 0; flex: none; }
+body .admin-form-field label:has(> input[type="checkbox"]) { display: flex !important; align-items: center; gap: 10px; }
+
+/* Logo and menu were bunched in the middle on Students, Programmes, Monitoring and Reports */
+body .site-header .header-inner { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 12px 0 !important; box-sizing: border-box; }
+body .site-header .header-context, body .site-header .header-nav { margin: 0 !important; }
+body .site-header .header-nav { display: flex; align-items: center; }
+body .site-header .header-nav > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+/* Main button was jammed against the intro text; tables and totals did not line up with the page */
+body .admin-list-page .platform-intro .admin-primary-button { margin-top: 20px; }
+body .admin-list-page .admin-table-section { padding-left: 0 !important; padding-right: 0 !important; border-radius: 0 !important; }
+
+/* Row content ran past the right edge, cutting off the View button */
+body .admin-directory .admin-table-row { padding-left: 20px !important; padding-right: 20px !important; column-gap: 20px !important; }
+body .admin-directory .admin-table-row > .table-action { display: flex; justify-content: flex-end !important; padding: 0 !important; white-space: nowrap; }
+body .admin-directory .table-action a { padding-left: 14px !important; padding-right: 14px !important; margin: 0 !important; }
+
+/* Totals row was narrower than the page, with a large empty gap under it */
+body .page-shell > .admin-stat-strip { padding-left: 0 !important; padding-right: 0 !important; margin-top: 18px; border: 0 !important; }
+body .page-shell > .admin-directory { padding-top: 56px !important; }
+/* Same columns for headings and rows, with room kept for the View button.
+   On small screens the table scrolls inside itself. */
+body .admin-directory .admin-table-row:has(> :nth-child(6):last-child) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1.1fr) 96px 112px !important; }
+body .admin-directory .admin-table-row > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+    body .admin-directory .admin-table { overflow-x: auto !important; }
+    body .admin-directory .admin-table-row:has(> :nth-child(6):last-child) { min-width: 780px; }
+}

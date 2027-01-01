@@ -126,7 +126,9 @@ $stmt->close();
 $stmt = $conn->prepare(
     "SELECT
          c.id AS cohort_id,
-         COALESCE(NULLIF(c.cohort_label, ''), c.name) AS cohort_name,
+         c.name AS cohort_name,
+         c.cohort_label,
+         c.academic_year,
          c.status,
          p.name AS programme_name,
          (SELECT COUNT(DISTINCT se.student_user_id)
@@ -499,114 +501,26 @@ $institutionName = $institution['name'] ?? 'Your Institution';
            COHORT LIST
         ========================================================= */
 
-        .cohort-list {
-            border-top: 1px solid var(--line);
-        }
 
 
-        .cohort {
-            display: grid;
-
-            grid-template-columns:
-                80px
-                minmax(240px, 1.5fr)
-                180px
-                160px
-                180px
-                100px;
-
-            gap: 30px;
-
-            align-items: center;
-
-            min-height: 190px;
-
-            border-bottom: 1px solid var(--line);
-
-            transition:
-                background .25s ease;
-        }
 
 
-        .cohort:hover {
-            background:
-                rgba(
-                    10,
-                    164,
-                    189,
-                    .035
-                );
-        }
 
 
-        .cohort-number {
-            color: var(--cyan);
-
-            font-size: 18px;
-
-            font-weight: 700;
-        }
 
 
-        .cohort-type {
-            color: var(--cyan);
-
-            font-size: 14px;
-
-            font-weight: 700;
-
-            letter-spacing: 5px;
-
-            margin-bottom: 18px;
-        }
 
 
-        .cohort-name {
-            font-size: 28px;
-
-            font-weight: 700;
-
-            margin-bottom: 10px;
-        }
 
 
-        .cohort-detail {
-            color: var(--text-soft);
-
-            font-size: 16px;
-
-            line-height: 1.5;
-        }
 
 
-        .data-label {
-            color: var(--text-soft);
-
-            font-size: 14px;
-
-            margin-bottom: 9px;
-        }
 
 
-        .data-value {
-            font-size: 20px;
-
-            font-weight: 700;
-        }
 
 
-        .status {
-            color: var(--cyan);
-
-            font-weight: 700;
-
-            font-size: 16px;
-        }
 
 
-        .status.inactive {
-            color: var(--gold);
-        }
 
 
         .view {
@@ -768,22 +682,8 @@ $institutionName = $institution['name'] ?? 'Your Institution';
             }
 
 
-            .cohort {
-                grid-template-columns:
-                    55px
-                    1fr
-                    130px;
-
-                padding: 35px 0;
-            }
 
 
-            .cohort
-            .data-block:nth-of-type(2),
-            .cohort
-            .data-block:nth-of-type(3) {
-                display: none;
-            }
 
 
             .view {
@@ -889,15 +789,6 @@ $institutionName = $institution['name'] ?? 'Your Institution';
             }
 
 
-            .cohort {
-                grid-template-columns:
-                    40px
-                    1fr;
-
-                gap: 15px;
-
-                min-height: 180px;
-            }
 
 
             .view {
@@ -921,6 +812,20 @@ $institutionName = $institution['name'] ?? 'Your Institution';
 
         }
 
+        /* Cohort list: one table, scrolls inside its own box */
+        .cohort-list { margin-top: 24px; }
+        .cohort-scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: #fffefa; }
+        .cohort-table { width: 100%; min-width: 620px; border-collapse: collapse !important; border-spacing: 0 !important; overflow: visible !important; display: table !important; margin: 0 !important; border: 0 !important; font-size: 16px; line-height: 1.45; }
+        .cohort-table th, .cohort-table td { padding: 14px 20px !important; letter-spacing: normal !important; text-transform: none !important; border-radius: 0 !important; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+        .cohort-table thead th { position: sticky !important; top: -1px !important; z-index: 1; border-top: 0 !important; background: #eef4f1 !important; font-size: 14px !important; font-weight: 700; color: #40596b; white-space: nowrap; }
+        .cohort-table tbody tr:last-child > * { border-bottom: 0; }
+        .cohort-table .num { width: 110px; text-align: right !important; font-variant-numeric: tabular-nums; }
+        .cohort-table td.num { font-weight: 700; }
+        .cohort-table thead th:last-child, .cohort-table td:last-child { width: 130px; padding-left: 34px !important; }
+        .cohort-title { display: block; font-size: 17px; font-weight: 700; color: #15334d; }
+        .cohort-meta { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; color: #4b6375; }
+        .cohort-status { display: inline-block; padding: 4px 12px; border-radius: 99px; background: #e2f1ec; color: #08665f; font-size: 13px; font-weight: 700; }
+        .section h2 { font-family: "Playfair Display", Georgia, serif; }
     </style>
 
     <link rel="stylesheet" href="assets/css/airaut-design-system.css">
@@ -1164,149 +1069,40 @@ $institutionName = $institution['name'] ?? 'Your Institution';
 
             <?php else: ?>
 
-
-                <?php foreach ($cohorts as $index => $cohort): ?>
-
-
-                    <div class="cohort">
-
-
-                        <div class="cohort-number">
-
-                            <?= str_pad(
-                                $index + 1,
-                                2,
-                                '0',
-                                STR_PAD_LEFT
-                            ) ?>
-
-                        </div>
-
-
-                        <div>
-
-
-                            <div class="cohort-type">
-
-                                <?= htmlspecialchars(
-                                    $cohort['programme_name']
-                                    ?: 'AIraut Programme'
-                                ) ?>
-
-                            </div>
-
-
-                            <div class="cohort-name">
-
-                                <?= htmlspecialchars(
-                                    $cohort['cohort_name']
-                                ) ?>
-
-                            </div>
-
-
-                            <div class="cohort-detail">
-
-                                <?= (int) $cohort['learner_count'] ?>
-
-                                learners across this cohort,
-                                supported by
-
-                                <?= (int) $cohort['faculty_count'] ?>
-
-                                faculty facilitator
-                                <?= (int) $cohort['faculty_count'] === 1
-                                    ? ''
-                                    : 's'
-                                ?>.
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- LEARNERS -->
-
-                        <div class="data-block">
-
-                            <div class="data-label">
-                                Learners
-                            </div>
-
-
-                            <div class="data-value">
-
-                                <?= (int)
-                                    $cohort['learner_count']
-                                ?>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- FACULTY -->
-
-                        <div class="data-block">
-
-                            <div class="data-label">
-                                Faculty
-                            </div>
-
-
-                            <div class="data-value">
-
-                                <?= str_pad(
-                                    (int)
-                                    $cohort['faculty_count'],
-                                    2,
-                                    '0',
-                                    STR_PAD_LEFT
-                                ) ?>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- PROGRESS -->
-
-                        <div class="data-block">
-
-                            <div class="data-label">
-                                Progress
-                            </div>
-
-
-                            <div class="data-value">
-
-                                <?= (int)
-                                    $cohort['progress']
-                                ?>%
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- STATUS -->
-
-                        <div class="status">
-
-                            ACTIVE
-
-                        </div>
-
-
-                    </div>
-
-
-                <?php endforeach; ?>
-
+                <div class="cohort-scroll" tabindex="0" role="region" aria-label="Active cohorts">
+                    <table class="cohort-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Cohort</th>
+                                <th scope="col" class="num">Learners</th>
+                                <th scope="col" class="num">Faculty</th>
+                                <th scope="col" class="num">Progress</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($cohorts as $cohort): ?>
+                                <?php $meta = array_filter([
+                                    $cohort['programme_name'] ?: 'AIraut Programme',
+                                    $cohort['academic_year'],
+                                    $cohort['cohort_label'] !== $cohort['cohort_name'] ? $cohort['cohort_label'] : '',
+                                ]); ?>
+                                <tr>
+                                    <td role="rowheader">
+                                        <span class="cohort-title"><?= htmlspecialchars((string) $cohort['cohort_name'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="cohort-meta"><?= htmlspecialchars(implode(' · ', $meta), ENT_QUOTES, 'UTF-8') ?></span>
+                                    </td>
+                                    <td class="num"><?= (int) $cohort['learner_count'] ?></td>
+                                    <td class="num"><?= (int) $cohort['faculty_count'] ?></td>
+                                    <td class="num"><?= (int) $cohort['progress'] ?>%</td>
+                                    <td><span class="cohort-status">Active</span></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
 
             <?php endif; ?>
-
 
         </div>
 
@@ -1330,9 +1126,9 @@ $institutionName = $institution['name'] ?? 'Your Institution';
             Explore the active cohorts
             <br>
 
-            to understanding
+            to understand
             <span>
-                its journey.
+                their journey.
             </span>
 
         </h2>
